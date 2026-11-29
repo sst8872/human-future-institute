@@ -805,3 +805,6 @@ body.hv-top .float-btns{opacity:0;pointer-events:none}
 @media (max-width:768px){.tbl-mem th,.tbl-mem td{white-space:nowrap;padding-left:6px;padding-right:6px}.tbl-mem th:last-child,.tbl-mem td:last-child{white-space:normal;text-align:left}}
 /* 영문 페이지: 낱말 중간에서 줄이 바뀌지 않게 */
 body.lang-en dd,body.lang-en td,body.lang-en .c-txt{word-break:normal;overflow-wrap:break-word}
+
+/* 연구소 시리즈 이름 앞의 작은 「HNF」(HNF 인사이트 등) — 2026-11-29 */
+.hnf-s{font-size:.62em;font-weight:700;letter-spacing:.06em;color:#b28829;vertical-align:.18em;line-height:1}

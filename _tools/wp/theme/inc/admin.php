@@ -117,7 +117,7 @@ add_action('add_meta_boxes_post', function () {
     global $wp_meta_boxes;
     if (isset($wp_meta_boxes['post']['side']['core']['categorydiv'])) $wp_meta_boxes['post']['side']['core']['categorydiv']['title'] = '게시판 분류 (하나만 고르세요)';
     if (isset($wp_meta_boxes['post']['side']['low']['postimagediv'])) $wp_meta_boxes['post']['side']['low']['postimagediv']['title'] = '대표 사진 (카드·갤러리 목록 그림)';
-    if (isset($wp_meta_boxes['post']['normal']['core']['postexcerpt'])) $wp_meta_boxes['post']['normal']['core']['postexcerpt']['title'] = '요약 (인사이트: 첫 화면 소개 글로 쓰임, 비워도 됨)';
+    if (isset($wp_meta_boxes['post']['normal']['core']['postexcerpt'])) $wp_meta_boxes['post']['normal']['core']['postexcerpt']['title'] = '요약 (HNF 인사이트: 첫 화면 소개 글로 쓰임, 비워도 됨)';
     add_meta_box('hnf_writer', '작성 (목록의 작성자 칸)', function ($post) {
         $v = get_post_meta($post->ID, 'hnf_writer', true);
         wp_nonce_field('hnf_writer', 'hnf_writer_nonce');

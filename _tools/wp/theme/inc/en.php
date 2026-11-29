@@ -76,7 +76,7 @@ function hnf_en_insight() {
             $img = $e['thumb'] ? wp_get_attachment_image_url((int) $e['thumb'], 'large') : '';
             echo '<a href="' . esc_url(hnf_en_insight_url($p->ID)) . '" class="p-card">';
             echo $img ? '<div class="thumb"><img src="' . esc_url($img) . '" alt="" loading="lazy"></div>' : '<div class="thumb noimg"><span>INSTITUTE FOR HUMANITY &amp; FUTURE</span></div>';
-            echo '<p class="meta"><span class="badge gray">Insight' . ($e['issue'] !== '' ? ' No. ' . esc_html($e['issue']) : '') . '</span></p>';
+            echo '<p class="meta"><span class="badge gray">HNF Insight' . ($e['issue'] !== '' ? ' No. ' . esc_html($e['issue']) : '') . '</span></p>';
             echo '<strong>' . esc_html($e['title']) . '</strong>';
             if ($e['tags']) echo '<span class="p-tags">' . implode(' ', array_map(fn($t) => '#' . esc_html($t), array_slice($e['tags'], 0, 3))) . '</span>';
             echo '<time>' . esc_html(date('M j, Y', strtotime($p->post_date))) . '</time></a>';
@@ -87,7 +87,7 @@ function hnf_en_insight() {
     $p = get_post($no);
     $ids = array_map(fn($x) => $x->ID, $posts);
     if (!$p || !in_array($no, $ids, true)) {
-        echo '<p class="c-lead">This article is not available in English.</p><div class="bv-foot"><a href="' . esc_url(hnf_en_insight_url()) . '" class="bv-list">All Insights</a></div>';
+        echo '<p class="c-lead">This article is not available in English.</p><div class="bv-foot"><a href="' . esc_url(hnf_en_insight_url()) . '" class="bv-list">All HNF Insights</a></div>';
         return;
     }
     $e = hnf_en_f($no);
@@ -95,9 +95,9 @@ function hnf_en_insight() {
     $e['tags'] = '';
     $html = hnf_tpl_html('pub-insight', $e);
     $html = str_replace(['<p class="tp-author">글 · ', '<b>참고 문헌</b>', '<b>요약</b>'], ['<p class="tp-author">By ', '<b>References</b>', '<b>Summary</b>'], $html);
-    echo '<script>document.title=' . wp_json_encode($e['title'] . ' | Insight | Institute for Humanity & Future') . ';</script>';
+    echo '<script>document.title=' . wp_json_encode($e['title'] . ' | HNF Insight | Institute for Humanity & Future') . ';</script>';
     echo '<article class="b-view en-view">';
-    echo '<header class="bv-head"><span class="badge gray">Insight' . ($e['issue'] !== '' ? ' No. ' . esc_html($e['issue']) : '') . '</span>';
+    echo '<header class="bv-head"><span class="badge gray">HNF Insight' . ($e['issue'] !== '' ? ' No. ' . esc_html($e['issue']) : '') . '</span>';
     echo '<h4 class="bv-title">' . esc_html($e['title']) . '</h4>';
     echo '<p class="bv-meta"><span>' . hnf_en_writer($p) . '</span><time>' . esc_html(date('F j, Y', strtotime($p->post_date))) . '</time><a class="bv-ko" href="' . esc_url(get_permalink($p)) . '" >Read in Korean</a></p></header>';
     echo '<div class="bv-body wp-content">' . $html;
@@ -111,6 +111,6 @@ function hnf_en_insight() {
     echo '<li><b>Previous</b>' . ($older ? '<a href="' . esc_url(hnf_en_insight_url($older->ID)) . '">' . $t($older) . '</a>' : '<span>This is the first issue.</span>') . '</li>';
     echo '<li><b>Next</b>' . ($newer ? '<a href="' . esc_url(hnf_en_insight_url($newer->ID)) . '">' . $t($newer) . '</a>' : '<span>This is the latest issue.</span>') . '</li>';
     echo '</ul>';
-    echo '<div class="bv-foot"><a href="' . esc_url(hnf_en_insight_url()) . '" class="bv-list">All Insights</a></div>';
+    echo '<div class="bv-foot"><a href="' . esc_url(hnf_en_insight_url()) . '" class="bv-list">All HNF Insights</a></div>';
     echo '</article>';
 }

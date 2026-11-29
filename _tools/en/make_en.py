@@ -22,13 +22,13 @@ PAGES = [
     ('en-research', 'research', 'Research Areas', 'hero02.jpg', 'sv-research.jpg', 'RESEARCH'),
     ('en-projects', 'research', 'Research Projects', 'hero02.jpg', 'sv-research.jpg', 'RESEARCH'),
     ('en-results', 'research', 'Members&rsquo; Research', 'hero02.jpg', 'sv-research.jpg', 'RESEARCH'),
-    ('en-insight', 'insight', 'Insight', 'hero02.jpg', 'sv-resources.jpg', 'INSIGHT'),
+    ('en-insight', 'insight', 'HNF Insight', 'hero02.jpg', 'sv-resources.jpg', 'INSIGHT'),
     ('en-contact', 'contact', 'Contact', 'inst01.jpg', 'sv-location.jpg', 'CONTACT'),
 ]
 GROUPS = [
     ('about', 'About', [('en-greeting', 'Greeting'), ('en-vision', 'Vision'), ('en-strategy', 'Development Strategy'), ('en-organization', 'Organization'), ('en-people', 'People')]),
     ('research', 'Research', [('en-research', 'Research Areas'), ('en-projects', 'Research Projects'), ('en-results', 'Members&rsquo; Research')]),
-    ('insight', 'Insight', []),
+    ('insight', 'HNF Insight', []),
     ('contact', 'Contact', []),
 ]
 GROUP_HREF = {'about': 'en-greeting', 'research': 'en-research', 'insight': 'en-insight', 'contact': 'en-contact'}
@@ -93,7 +93,7 @@ HERO = '''<section class="visual en-visual hv-ed" data-static aria-label="Vision
     </div>
   </div>
   <div class="hv-axis" aria-hidden="true"><span>HUMANITY</span><i><b></b></i><span>FUTURE</span></div>
-  <!--HNF:en-home-strip--><nav class="hv-strip" aria-label="Latest Insights"><div class="hv-strip-in"><a href="en-insight.html"><small>INSIGHT No. 2</small><b>The Age of AI: Machines That Know the Answers, Humans Who Ask the Questions</b><time>November 22, 2026</time></a><a href="en-insight.html"><small>INSIGHT No. 1</small><b>Rethinking Humanity in an Era of Technological Transformation</b><time>November 21, 2026</time></a><a href="en-insight.html"><small>INSIGHT</small><b>All Insights</b><time>Essays by researchers, practitioners, and educators</time></a></div></nav><!--/HNF:en-home-strip-->
+  <!--HNF:en-home-strip--><nav class="hv-strip" aria-label="Latest Insights"><div class="hv-strip-in"><a href="en-insight.html"><small>HNF INSIGHT No. 2</small><b>The Age of AI: Machines That Know the Answers, Humans Who Ask the Questions</b><time>November 22, 2026</time></a><a href="en-insight.html"><small>INSIGHT No. 1</small><b>Rethinking Humanity in an Era of Technological Transformation</b><time>November 21, 2026</time></a><a href="en-insight.html"><small>HNF INSIGHT</small><b>All HNF Insights</b><time>Essays by researchers, practitioners, and educators</time></a></div></nav><!--/HNF:en-home-strip-->
 </section>'''
 
 
@@ -222,8 +222,8 @@ BODY['en'] = '''
     <li><a href="en-projects.html"><strong>Research Projects</strong><span>Current projects and progress</span><i class="chev r"></i></a></li>
     <li><a href="en-results.html"><strong>Members&rsquo; Research</strong><span>Articles, reports, and presentations</span><i class="chev r"></i></a></li>
   </ul></section>
-  <section class="en-group"><h4>Insight</h4><ul class="en-links">
-    <li><a href="en-insight.html"><strong>Insight</strong><span>Essays by researchers, practitioners, and educators</span><i class="chev r"></i></a></li>
+  <section class="en-group"><h4>HNF Insight</h4><ul class="en-links">
+    <li><a href="en-insight.html"><strong>HNF Insight</strong><span>Essays by researchers, practitioners, and educators</span><i class="chev r"></i></a></li>
   </ul></section>
   <section class="en-group"><h4>Contact</h4><ul class="en-links">
     <li><a href="en-contact.html"><strong>Contact</strong><span>Address, phone, email, and directions</span><i class="chev r"></i></a></li>
@@ -440,7 +440,7 @@ BODY['en-results'] = results()
 
 # Insight: 국문 인사이트 글 가운데 영문 칸을 채운 글만 WordPress가 그때그때 보여 줌(inc/en.php hnf_en_insight)
 BODY['en-insight'] = '''
-<p class="c-lead en-res-lead">Insight is the Institute&rsquo;s essay series of reflections and proposals on humanity and the future. <br>Contributors include the Institute&rsquo;s researchers, scholars from a wide range of related disciplines, activists and practitioners in the field, and educators. <br>Issues are published in Korean and also made available in English.</p>
+<p class="c-lead en-res-lead">HNF Insight is the Institute&rsquo;s essay series of reflections and proposals on humanity and the future. <br>Contributors include the Institute&rsquo;s researchers, scholars from a wide range of related disciplines, activists and practitioners in the field, and educators. <br>Issues are published in Korean and also made available in English.</p>
 <!--HNF:en-insight-->
 <p class="tbl-note">English editions are listed here as they become available.</p>
 <!--/HNF:en-insight-->
@@ -528,5 +528,5 @@ BODY['en-contact'] = f'''
 if __name__ == '__main__':
     for fn, group, title, img, sv, svg_group in PAGES:
         body = BODY[fn].replace('<br>', ' <br>')   # 모바일에서 줄바꿈을 감춰도 낱말이 붙지 않게
-        open(os.path.join(ROOT, fn + '.html'), 'w', encoding='utf-8').write(page(fn, group, title, img, sv, svg_group, body))
+        open(os.path.join(ROOT, fn + '.html'), 'w', encoding='utf-8').write(page(fn, group, title, img, sv, svg_group, body).replace('>HNF Insight<', '><span class="hnf-s">HNF</span>&nbsp;Insight<'))
         print(fn)

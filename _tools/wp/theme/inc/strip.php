@@ -64,7 +64,7 @@ function hnf_strip_label($id) {
     $has = fn($s) => (bool) array_filter($slugs, fn($x) => $x === $s || strpos($x, $s . '-') === 0);
     if ($has('pub-insight')) {
         $n = preg_replace('/\D/', '', hnf_issue($id));
-        return 'INSIGHT' . ($n !== '' ? ' No. ' . $n : '');
+        return 'HNF INSIGHT' . ($n !== '' ? ' No. ' . $n : '');
     }
     if (in_array('news-notice-2', $slugs, true)) return 'ACADEMIC EVENT';
     if ($has('news-notice')) return 'NOTICE';
@@ -112,7 +112,7 @@ function hnf_strip_page() {
     $now = hnf_strip_items();
     echo '<div class="wrap hnf-home"><h1 class="hnf-h1">첫 화면 소식 띠</h1>';
     if (!empty($_GET['saved'])) echo '<div class="notice notice-success is-dismissible"><p>저장했습니다. <a href="' . esc_url(HNF_H . '/') . '" target="_blank">홈페이지에서 보기 ↗</a></p></div>';
-    echo '<p class="hnf-hello">첫 화면 사진 아래 띠에 글 세 편이 나옵니다. 칸을 <b>자동</b>으로 두면 인사이트 최신 2편과 학술 행사 최신 글이 저절로 나오고, 글을 고르면 그 칸만 고른 글로 바뀝니다. 행사가 끝나면 다시 <b>자동</b>으로 돌려 두세요.</p>';
+    echo '<p class="hnf-hello">첫 화면 사진 아래 띠에 글 세 편이 나옵니다. 칸을 <b>자동</b>으로 두면 HNF 인사이트 최신 2편과 학술 행사 최신 글이 저절로 나오고, 글을 고르면 그 칸만 고른 글로 바뀝니다. 행사가 끝나면 다시 <b>자동</b>으로 돌려 두세요.</p>';
 
     // 고를 수 있는 글: 게시판별 최근 글
     $groups = [];
@@ -160,7 +160,7 @@ function hnf_en_home_strip() {
             esc_html(date('F j, Y', strtotime($p->post_date))));
     }
     if (count($ps) < 3) {
-        printf('<a href="%s"><small>INSIGHT</small><b>All Insights</b><time>Essays by researchers, practitioners, and educators</time></a>', esc_url(hnf_en_insight_url()));
+        printf('<a href="%s"><small>HNF INSIGHT</small><b>All HNF Insights</b><time>Essays by researchers, practitioners, and educators</time></a>', esc_url(hnf_en_insight_url()));
     }
     echo '</div></nav>';
 }
