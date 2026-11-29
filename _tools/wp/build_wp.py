@@ -178,7 +178,7 @@ def main():
         s = read(os.path.join(SRC, fn))
         if is_redirect(s) or slug in SKIP:
             continue
-        title = re.search(r'<div class="sub-title"><h3>([^<]+)', s)
+        title = re.search(r'<div class="sub-title"><h3>(.*?)</h3>', s, re.S)
         if slug == 'privacy':
             # 일반 페이지·검색·404 틀
             sh = s
@@ -191,7 +191,7 @@ def main():
             open(os.path.join(TH, 'pages', '_shell.php'), 'w', encoding='utf-8').write(conv(sh))
         if slug in BOARDS:
             kids, items = parse_board(slug, s)
-            sample['boards'][slug] = {'title': title.group(1), 'kids': [k[1] for k in kids], 'items': items}
+            sample['boards'][slug] = {'title': re.sub(r'<[^>]+>', '', title.group(1)).replace('&nbsp;', ' ').strip(), 'kids': [k[1] for k in kids], 'items': items}
             a, b = board_block(s)
             s = s[:a] + '\n<?php hnf_board_area(); ?>\n    ' + s[b:]
             # 고칠 수 있는 구역: 게시판 위 안내 글(intro) · 담당부서(charge)
