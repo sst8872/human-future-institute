@@ -223,7 +223,7 @@ BODY['en'] = '''
     <li><a href="en-results.html"><strong>Members&rsquo; Research</strong><span>Articles, reports, and presentations</span><i class="chev r"></i></a></li>
   </ul></section>
   <section class="en-group"><h4>HNF Insight</h4><ul class="en-links">
-    <li><a href="en-insight.html"><strong>HNF Insight</strong><span>Essays by researchers, practitioners, and educators</span><i class="chev r"></i></a></li>
+    <li><a href="en-insight.html"><strong>HNF&nbsp;Insight</strong><span>Essays by researchers, practitioners, and educators</span><i class="chev r"></i></a></li>
   </ul></section>
   <section class="en-group"><h4>Contact</h4><ul class="en-links">
     <li><a href="en-contact.html"><strong>Contact</strong><span>Address, phone, email, and directions</span><i class="chev r"></i></a></li>
