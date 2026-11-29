@@ -71,7 +71,7 @@ function hnf_strip_label($id) {
     if ($has('news-stories')) return 'NEWS';
     if ($has('news-gallery')) return 'GALLERY';
     if ($has('research-results')) return 'RESEARCH';
-    if ($has('pub-reports')) return 'REPORT';
+    if ($has('pub-reports')) return 'HNF REPORT';
     return 'HNF';
 }
 
