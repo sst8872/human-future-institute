@@ -6,6 +6,7 @@
  - 출력 폴더/sample.json : 예시 글 자료(처음 한 번 가져오기용)
 고정 페이지는 원본 HTML을 그대로 PHP로 옮기고, 게시판 자리만 hnf_board_area()로 바꾼다.
 """
+import subprocess
 import json, os, re, shutil, sys, html
 
 SRC, OUT = sys.argv[1], sys.argv[2]
@@ -178,6 +179,13 @@ def main():
         s = read(os.path.join(SRC, fn))
         if is_redirect(s) or slug in SKIP:
             continue
+        # 「최종 수정일」 자동: 이 원본 파일이 git에서 마지막으로 바뀐 날을 넘겨 줌(테마 hnf_mod_date가 DB 수정일과 비교)
+        try:
+            gd = subprocess.run(['git', 'log', '-1', '--format=%cs', '--', fn], cwd=SRC, capture_output=True, text=True).stdout.strip()
+        except Exception:
+            gd = ''
+        if gd:
+            s = "<?php $GLOBALS['hnf_src_date'] = '" + gd + "'; ?>" + s
         title = re.search(r'<div class="sub-title"><h3>(.*?)</h3>', s, re.S)
         if slug == 'privacy':
             # 일반 페이지·검색·404 틀

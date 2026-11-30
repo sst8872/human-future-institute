@@ -99,6 +99,7 @@ function hnf_push_hist($id, $key) {
     $hist = get_post_meta($id, 'hnf_hist_' . $key, true) ?: [];
     array_unshift($hist, ['t' => current_time('Y.m.d H:i'), 'u' => wp_get_current_user()->display_name, 'html' => $cur]);
     update_post_meta($id, 'hnf_hist_' . $key, array_slice($hist, 0, 10));
+    update_post_meta($id, 'hnf_mod', current_time('mysql')); // 「최종 수정일」 자동용
 }
 add_action('wp_ajax_hnf_region_save', function () {
     $id = hnf_region_guard();
@@ -123,6 +124,7 @@ add_action('wp_ajax_hnf_region_undo', function () {
         if (!$hist) continue;
         $prev = array_shift($hist);
         update_post_meta($id, $k, $hist);
+        update_post_meta($id, 'hnf_mod', current_time('mysql'));
         if ($prev['html'] === '') delete_post_meta($id, 'hnf_region_' . $key);
         else update_post_meta($id, 'hnf_region_' . $key, wp_slash($prev['html']));
         $done++;

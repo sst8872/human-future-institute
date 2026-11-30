@@ -5,7 +5,7 @@
  */
 define('HNF_T', get_template_directory_uri());
 define('HNF_H', untrailingslashit(home_url()));
-define('HNF_VER', '20261129b');
+define('HNF_VER', '20261130a');
 
 require __DIR__ . '/inc/boards.php';
 require __DIR__ . '/inc/admin.php';
@@ -190,3 +190,33 @@ function hnf_writer($p) {
     $w = get_post_meta($p->ID, 'hnf_writer', true);
     return $w ?: get_the_author_meta('display_name', $p->post_author);
 }
+
+
+/* ── 「최종 수정일」 자동 (11-30) ──
+ * 페이지 아래 콘텐츠 담당부서 칸의 날짜를 다음 가운데 가장 늦은 날로 보여 준다.
+ *  ① 원본 HTML이 git에서 마지막으로 바뀐 날(build_wp.py가 $GLOBALS['hnf_src_date']로 넘김, 없으면 화면에 적힌 날)
+ *  ② WordPress 글·페이지의 수정 시각(post_modified)
+ *  ③ 「이 페이지 고치기」로 저장·되돌리기한 시각(meta hnf_mod)
+ *  ④ 게시판 페이지면 그 게시판 글 가운데 가장 최근 수정 시각 */
+function hnf_mod_date($fallback = '') {
+    $src = $GLOBALS['hnf_src_date'] ?? '';
+    $t = $src ? strtotime($src . ' 00:00:00') : ($fallback ? strtotime(str_replace('.', '-', $fallback) . ' 00:00:00') : 0);
+    $o = get_queried_object();
+    if ($o instanceof WP_Post) {
+        $t = max($t, (int) strtotime($o->post_modified));
+        $m = get_post_meta($o->ID, 'hnf_mod', true);
+        if ($m) $t = max($t, (int) strtotime($m));
+        if ($o->post_type === 'page' && ($c = get_category_by_slug($o->post_name))) {
+            $p = get_posts(['cat' => $c->term_id, 'numberposts' => 1, 'orderby' => 'modified', 'order' => 'DESC', 'post_status' => 'publish']);
+            if ($p) $t = max($t, (int) strtotime($p[0]->post_modified));
+        }
+    }
+    return $t ? date('Y.m.d', $t) : $fallback;
+}
+add_action('template_redirect', function () {
+    if (is_admin() || wp_doing_ajax()) return;
+    ob_start(function ($h) {
+        return preg_replace_callback('#<p class="ch-date">최종 수정일 : (\d{4}\.\d{2}\.\d{2})</p>#u',
+            function ($m) { return '<p class="ch-date">최종 수정일 : ' . hnf_mod_date($m[1]) . '</p>'; }, $h);
+    });
+});
