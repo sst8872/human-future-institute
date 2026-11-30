@@ -52,8 +52,9 @@ sv-resources  photo-1700308234428-c619d7408fbd  Declan Sun         (자료 — �
 sv-news       photo-1451187580459-43490279c0fa  NASA               (알림마당 — 밤의 지구)
 sv-location   photo-1622628036982-f82aa2fd4fc5  jason song         (오시는 길 — 춘천 호수와 산)
 [WordPress 미디어 — HNF 큐레이션 대표 그림, 2026-11-30, Unsplash 라이선스, 원본 _tools/curation/img/]
-curation-01  photo-1522202176988-66273c2fd55f  (No.1 AI 인재양성 방안 — 함께 배우는 사람들)
+※ 사용자 지시(11-30): 동양인이 만든 사이트이므로 사람이 나오면 가능하면 동양인, 서양인 사진이면 차라리 사람 없는 그림
+curation-01b photo-1531746790731-6c087fecd65a  (No.1 AI 인재양성 방안 — 로봇 손, 11-30 사람 없는 그림으로 바꿈)
 curation-02  photo-1513258496099-48168024aec0  (No.2 OECD 디지털 교육 전망 — 노트북 앞 학습자)
 curation-03  photo-1589829545856-d10d557cf95f  (No.3 인공지능 기본법 — 정의의 여신상)
 curation-04  photo-1606761568499-6d2451b23c66  (No.4 대학 AI 활용 윤리 가이드라인 — 강의실)
-curation-05  photo-1529390079861-591de354faf5  (No.5 AI 교과 인정교과서 — 글 쓰는 학생들)
+curation-05b photo-1524995997946-a1c2e315a42f  (No.5 AI 교과 인정교과서 — 도서관 서가, 11-30 사람 없는 그림으로 바꿈)
