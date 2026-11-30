@@ -102,3 +102,10 @@
 - 첫 5편(No.1~5, 11-26~11-30, 글 418·420·422·424·426): `_tools/curation/seed.php`(다시 돌리면 같은 호수 글을 고쳐 씀), 그림 `_tools/curation/img/`(Unsplash, images/CREDITS.txt)
 - **대표 그림: 사람이 나오면 가능하면 동양인, 그렇지 않으면 차라리 사람 없는 그림**(11-30 사용자 지시)
 - 소개·질문 쓰는 규칙은 프로젝트 문서 「claude/HNF_큐레이션_설계.md」. APA: 저자와 발행처가 같으면 발행처 생략(OECD), 보도자료는 교육부 누리집 원문 주소, 법령은 국가법령정보센터 제정판 주소
+
+## 제2차 주간 포럼 (11-30 게시)
+- 「기술이 묻는 본질적 질문」 2026. 12. 8.(화) 19:00~20:00, 온라인(Zoom 850 8785 6709, 암호는 주소에 포함), 발제 박은미(기획운영부장), 주최·주관은 1차와 같음. 주제는 HNF 연구보고서 [2026-1호] Ⅱ장(Q1~Q4)
+- 공지 글 435(학술 행사, 맨 위 고정 — 1차 공지 142는 고정 풂), 포스터 그림 436·PDF 437. 스크립트 `_tools/forum/forum02_notice.php`
+- 포스터 `_tools/poster/forum-02/poster.html`(짙은 청록, 배경 `bg_gpt.jpg`는 ChatGPT로 그림), 파일 `images/Weekly_Forum_No2_Poster*.jpg`·`files/Weekly_Forum_No2_Poster.pdf`
+- 주간 포럼 페이지(event-forum.html)는 다음 포럼 상자를 2차로, 「지난 주간 포럼」 표에 1차. 참여 신청(event-apply.html, 페이지 164)은 event `forum-02`(apply.php). 첫 화면 행사안내 배너 `images/event02_forum.jpg`
+- **다음 포럼도 같은 순서**: 포스터 → 공지 글(고정 바꾸기) → event-forum 다음 상자·지난 표 → event-apply 제목·일시·발제·event 키 + apply.php 키 + 페이지 164 제목 → index 행사안내 배너
