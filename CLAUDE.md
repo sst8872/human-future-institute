@@ -94,3 +94,10 @@
 - 포스터 v8(`images/Weekly_Forum_No1_Poster*.jpg`, `files/Weekly_Forum_No1_Poster.pdf`, 11-30 사용자 지시): 아래는 진한 바탕 그대로, 주최 = 춘천교육대학교 로고를 **흰색으로**(`cnue_signature_white.png`, 원본 알파를 흰색으로 채움) + 흰 글자 「초등교육연구원」, 주관 = 연구소 흰 로고(logo_w.svg). 연구소 로고가 아래에 있으므로 **왼쪽 위 연구소 로고는 뺌**(오른쪽 위 WEEKLY FORUM No.1만)
 - **주최 로고는 초등교육연구원 누리집(https://lab.cnue.ac.kr/lab/index.do) 머리의 로고를 쓴다**(11-30 사용자 지시: 「춘천교육대학교」 아래 영문이 딱 맞게 들어간 로고, `_tools/poster/forum-01/cnue_signature.png`, 243×62). 그 사이트처럼 로고 옆에 「초등교육연구원」을 적는다. v5에 쓴 교표만 떼어 낸 그림(cnue_symbol.png)은 쓰지 않음
 - 로고 원본이 작아(243×62) 원래 크기로만 쓴다. 큰 인쇄물에는 대학 홍보 부서에 고해상도 파일 요청
+
+## HNF 큐레이션 (11-30 신설)
+- 메뉴: 자료 › HNF 인사이트 다음(`pub-curation.html`, WP 페이지 417, 분류 `pub-curation`, 하위 -1 논문·-2 책·-3 기사·-4 보도자료·-5 정책·보고서)
+- 게시판 종류 `curation`(`inc/boards.php` `hnf_curation`·`hnf_cu_card`): 첫 쪽 7편(최신 호 크게 + 6), 다음 쪽 9편, 휴대폰은 지난 호 짧은 줄(누르면 펼침). 글 보기 없이 카드에서 「자료 바로가기 ↗」. CSS는 css/identity.css 끝 `.cu-*`
+- 글쓰기 칸(`hnf_fields('pub-curation')`): 호수·대표 그림(2:1)·소개(150자)·질문(60자)·키워드·출처(APA, `*기울임*`)·자료 바로가기 주소. 제목 = 원출처 제목 그대로
+- 첫 5편(No.1~5, 11-26~11-30, 글 418·420·422·424·426): `_tools/curation/seed.php`(다시 돌리면 같은 호수 글을 고쳐 씀), 그림 `_tools/curation/img/`(Unsplash, images/CREDITS.txt)
+- 소개·질문 쓰는 규칙은 프로젝트 문서 「claude/HNF_큐레이션_설계.md」. APA: 저자와 발행처가 같으면 발행처 생략(OECD), 보도자료는 교육부 누리집 원문 주소, 법령은 국가법령정보센터 제정판 주소
