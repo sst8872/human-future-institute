@@ -12,7 +12,9 @@ body{font-family:P,sans-serif;-webkit-font-smoothing:antialiased}
 /* 제2차: 짙은 청록 바탕(1차는 남색 지구 사진) */
 .poster{position:relative;width:1240px;height:1754px;overflow:hidden;color:#fff;
  background:radial-gradient(1100px 900px at 100% 0%,rgba(46,160,140,.42),rgba(46,160,140,0) 62%),radial-gradient(900px 800px at 0% 75%,rgba(16,92,96,.55),rgba(16,92,96,0) 70%),linear-gradient(180deg,#0a2e2f 0%,#0c3a39 45%,#06201f 100%)}
-/* 물음표 고리 무늬 */
+/* 배경 그림: ChatGPT로 그림(11-30), 글자 자리 쪽은 살짝 어둡게 */
+.bg{position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,28,28,0) 0%,rgba(6,28,28,0) 30%,rgba(6,28,28,.35) 42%,rgba(6,28,28,.55) 60%,rgba(6,28,28,.7) 100%),linear-gradient(90deg,rgba(6,28,28,.45) 0%,rgba(6,28,28,0) 55%),url(bg_gpt.jpg) center/cover no-repeat}
+/* 물음표 고리 무늬(안 씀) */
 .rings{position:absolute;right:-210px;top:120px;width:980px;height:980px;border-radius:50%;border:1px solid rgba(190,240,225,.16)}
 .rings::before,.rings::after{content:"";position:absolute;border-radius:50%;border:1px solid rgba(190,240,225,.12)}
 .rings::before{inset:120px}.rings::after{inset:250px;border-color:rgba(242,199,92,.22)}
@@ -33,7 +35,7 @@ h1 em{font-style:normal;color:#f2c75c}
 .qs h2{font-size:17px;font-weight:700;letter-spacing:5px;color:#f2c75c;margin-bottom:12px}
 .qs li{list-style:none;display:grid;grid-template-columns:58px 1fr;align-items:baseline;padding:7px 0;font-size:24px;font-weight:600;line-height:1.4;color:#fff;letter-spacing:-.4px}
 .qs li b{font-size:18px;font-weight:800;color:#7fe0c8;letter-spacing:1px}
-.lead{top:670px;font-size:25px;line-height:1.75;font-weight:500;color:rgba(235,250,245,.92);word-break:keep-all;letter-spacing:-.3px}
+.lead{text-shadow:0 1px 8px rgba(0,0,0,.65);top:670px;font-size:25px;line-height:1.75;font-weight:500;color:rgba(235,250,245,.92);word-break:keep-all;letter-spacing:-.3px}
 .info{top:850px;border-top:2px solid rgba(255,255,255,.85)}
 .row{display:grid;grid-template-columns:150px 1fr;align-items:baseline;padding:20px 0;border-bottom:1px solid rgba(255,255,255,.2)}
 .row dt{font-size:20px;font-weight:700;color:#f2c75c;letter-spacing:6px}
@@ -59,7 +61,7 @@ h1 em{font-style:normal;color:#f2c75c}
 .host .sep{width:1px;height:56px;background:rgba(255,255,255,.25)}
 </style></head>
 <body><div class="poster">
-  <div class="dots"></div><div class="rings"></div><div class="qmark">?</div>
+  <div class="bg"></div>
   <div class="pad top"><div class="no">WEEKLY FORUM <b>No.2</b></div></div>
   <div class="pad head">
     <div class="kicker">제2차 주간 포럼</div>
