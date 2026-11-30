@@ -1,6 +1,6 @@
 <?php
 /**
- * 게시판 8곳. 분류(category) 이름 = 게시판 주소(slug), 하위 분류 = 「게시판-번호」.
+ * 게시판 9곳. 분류(category) 이름 = 게시판 주소(slug), 하위 분류 = 「게시판-번호」.
  * type: table(표) · card(카드) · gallery(사진)
  */
 function hnf_boards() {
@@ -19,6 +19,8 @@ function hnf_boards() {
         'pub-insight' => ['type' => 'card', 'per' => 12, 'extra' => '<span class="badge gray">HNF Insight</span>'],
         'research-results' => ['type' => 'card', 'per' => 12, 'badge' => ['보고서' => 'gold', '학술발표' => 'green']],
         'news-gallery' => ['type' => 'gallery', 'per' => 16],
+        // HNF 큐레이션: 한 호 = 자료 한 편. 첫 쪽 7편(최신 호 크게 + 6), 다음 쪽부터 9편. 글 보기 없이 카드에서 원문으로
+        'pub-curation' => ['type' => 'curation', 'per' => 9, 'first' => 7],
     ];
     return $b;
 }
@@ -120,21 +122,32 @@ function hnf_board_list($slug, $cfg) {
             if ($pg > 1) $pins = [];
         }
     }
+    if (!empty($cfg['first'])) {   // 첫 쪽만 편 수가 다름
+        $args['posts_per_page'] = $pg === 1 ? $cfg['first'] : $cfg['per'];
+        $args['offset'] = $pg === 1 ? 0 : $cfg['first'] + ($pg - 2) * $cfg['per'];
+        unset($args['paged']);
+    }
     $query = new WP_Query($args);
     if ($where) remove_filter('posts_where', $where);
     $total = (int) $query->found_posts;
+    if (!empty($cfg['first'])) $query->max_num_pages = $total <= $cfg['first'] ? 1 : 1 + (int) ceil(($total - $cfg['first']) / $cfg['per']);
     $state = ['bc' => $bc, 'q' => $q, 'sf' => $sf === 'all' ? '' : $sf];
 
     $wrap = $cfg['type'] === 'table' ? 'board-wrap wp' : 'board-wrap wp board-' . $cfg['type'];
     echo '<div class="' . $wrap . '">';
     echo hnf_board_tools($slug);
-    if ($cfg['type'] !== 'gallery') hnf_search_form($slug, $state, $sf);
-    hnf_filter($slug, $bc, $state);
+    if ($cfg['type'] === 'curation') { hnf_filter($slug, $bc, $state); hnf_search_form($slug, $state, $sf); }
+    else {
+        if ($cfg['type'] !== 'gallery') hnf_search_form($slug, $state, $sf);
+        hnf_filter($slug, $bc, $state);
+    }
     if ($cfg['type'] === 'table') {
         echo '<div class="board-top"><p class="board-count">전체 <b>' . number_format($total) . '</b>건</p></div>';
         hnf_table($slug, $cfg, $query->posts, $pins, $total, $pg);
     } elseif ($cfg['type'] === 'card') {
         hnf_cards($cfg, $query->posts);
+    } elseif ($cfg['type'] === 'curation') {
+        hnf_curation($query->posts, $pg === 1 && $bc === '' && $q === '');
     } else {
         hnf_gallery($query->posts);
     }
@@ -238,6 +251,54 @@ function hnf_cards($cfg, $posts) {
     echo '</div>';
 }
 
+/* ── HNF 큐레이션 카드 ───────────────────── */
+const HNF_CU_TYPES = ['논문' => ['t-paper', 'PAPER'], '책' => ['t-book', 'BOOK'], '기사' => ['t-news', 'NEWS'], '보도자료' => ['t-press', 'PRESS'], '정책·보고서' => ['t-policy', 'POLICY']];
+/* 출처(APA): 글자 그대로, *기울임* → <i>, 주소는 링크 */
+function hnf_apa($s) {
+    $s = esc_html(trim((string) $s));
+    $s = preg_replace('/\*(.+?)\*/u', '<i>$1</i>', $s);
+    return preg_replace('#(https?://[^\s<]+[^\s<.,)])#u', '<a class="cu-url" href="$1" target="_blank" rel="noopener">$1</a>', $s);
+}
+function hnf_cu_card($p, $feat = false) {
+    $f = get_post_meta($p->ID, 'hnf_f', true) ?: [];
+    $g = fn($k) => trim((string) ($f[$k] ?? ''));
+    $kid = hnf_post_kid_name($p->ID);
+    [$cls, $en] = HNF_CU_TYPES[$kid] ?? ['t-policy', 'POLICY'];
+    $img = !empty($f['thumb']) ? wp_get_attachment_image_url((int) $f['thumb'], $feat ? 'large' : 'medium_large') : hnf_thumb($p);
+    $no = $g('issue') !== '' ? 'No.' . esc_html(preg_replace('/\D/', '', $g('issue'))) : '';
+    $title = esc_html(wp_strip_all_tags($p->post_title));
+    $date = get_the_date('Y.m.d', $p);
+    $tags = hnf_tags($g('tags'));
+    $kw = $tags ? '<p class="cu-kw">' . implode('', array_map(fn($t) => '<a href="' . esc_url(add_query_arg(['q' => $t, 'sf' => 'content'], HNF_H . '/pub-curation/')) . '">#' . esc_html($t) . '</a>', array_slice($tags, 0, 4))) . '</p>' : '';
+    $link = $g('link');
+    $tag = '<span class="cu-tag">' . $en . '<i>' . esc_html($kid) . '</i></span>';
+    $bg = $img ? ' style="background-image:url(' . esc_url($img) . ')"' : '';
+    $h = '<article class="cu-item ' . $cls . ($feat ? ' cu-feat' : '') . '">';
+    // 휴대폰 지난 호: 짧은 줄(누르면 펼침)
+    if (!$feat) $h .= '<button type="button" class="cp-row" aria-expanded="false"><span class="cp-th"' . $bg . '>' . $tag . '</span><span class="cp-tx"><span class="cp-no">HNF CURATION ' . $no . '<time>' . $date . '</time></span><span class="cp-t">' . $title . '</span><span class="cp-q"><b>Q</b>' . esc_html($g('q')) . '</span><span class="cp-open">펼쳐 보기 ▾</span></span></button>';
+    $h .= '<div class="cu-img"' . $bg . '>' . $tag . '<div class="cap"><p class="cu-no">HNF CURATION ' . $no . '<time>' . $date . '</time></p><h4 class="cu-t">' . $title . '</h4></div></div>';
+    $h .= '<div class="cu-body"><p class="cu-intro">' . esc_html($g('intro')) . '</p>';
+    $h .= '<div class="cu-ask"><em>Q</em><p><small>함께 생각해 볼 질문</small>' . esc_html($g('q')) . '</p></div>' . $kw;
+    $h .= '<p class="cu-src"><b>출처</b>' . hnf_apa($g('apa')) . ($link ? ' <a class="cu-go" href="' . esc_url($link) . '" target="_blank" rel="noopener">자료 바로가기 ↗</a>' : '') . '</p></div></article>';
+    return $h;
+}
+function hnf_cu_js() {
+    static $done = false;
+    if ($done) return '';
+    $done = true;
+    return '<script>(function(){'
+        . 'document.querySelectorAll(".cu-intro").forEach(function(p){if(p.scrollHeight>p.clientHeight+2){var m=document.createElement("button");m.type="button";m.className="cu-more";m.textContent="더 보기 ▾";m.onclick=function(){p.classList.toggle("open");m.textContent=p.classList.contains("open")?"접기 ▴":"더 보기 ▾"};p.after(m)}});'
+        . 'document.querySelectorAll(".cp-row").forEach(function(b){b.onclick=function(){var it=b.closest(".cu-item"),o=it.classList.toggle("open");b.setAttribute("aria-expanded",o);b.querySelector(".cp-open").textContent=o?"접기 ▴":"펼쳐 보기 ▾"}});'
+        . '})();</script>';
+}
+function hnf_curation($posts, $first) {
+    if (!$posts) return;
+    $feat = $first ? array_shift($posts) : null;
+    if ($feat) echo hnf_cu_card($feat, true);
+    if ($posts) echo '<div class="cu-grid">' . implode('', array_map('hnf_cu_card', $posts)) . '</div>';
+    echo hnf_cu_js();
+}
+
 function hnf_gallery($posts) {
     if (!$posts) return;
     echo '<div class="gal wp">';
@@ -268,6 +329,10 @@ function hnf_paging($slug, $state, $pg, $max) {
 /* 글 보기 */
 function hnf_single_view($slug, $p) {
     $cfg = hnf_boards()[$slug];
+    if ($cfg['type'] === 'curation') {   // 글 보기 없음: 카드 한 장 + 목록
+        echo '<div class="board-wrap wp board-curation cu-one">' . hnf_cu_card($p, true) . '<div class="bv-foot"><a href="' . esc_url(HNF_H . '/' . $slug . '/') . '" class="bv-list">목록</a></div></div>' . hnf_cu_js();
+        return;
+    }
     $kid = hnf_post_kid($p->ID);
     $files = hnf_files($p->ID);
     $tf = get_post_meta($p->ID, 'hnf_f', true);

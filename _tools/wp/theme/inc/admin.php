@@ -40,7 +40,7 @@ function hnf_admin_home() {
         $last = $q->posts ? get_the_date('Y.m.d', $q->posts[0]) : '-';
         $drafts = (new WP_Query(['cat' => $top->term_id, 'posts_per_page' => 1, 'post_status' => ['draft', 'pending'], 'fields' => 'ids']))->found_posts;
         $kids = implode(' · ', wp_list_pluck(hnf_kids($slug), 'name'));
-        $type = ['table' => '표 목록', 'card' => '카드(대표 사진)', 'gallery' => '사진(대표 사진)'][$cfg['type']];
+        $type = ['table' => '표 목록', 'card' => '카드(대표 사진)', 'gallery' => '사진(대표 사진)', 'curation' => '큐레이션 카드(대표 그림)'][$cfg['type']] ?? '';
         echo '<div class="hnf-card">';
         echo '<div class="hnf-card-hd"><strong>' . esc_html($top->name) . '</strong><span>' . esc_html($type) . '</span></div>';
         echo '<p class="hnf-meta">글 <b>' . (int) $q->found_posts . '</b>건 · 최근 ' . esc_html($last) . ($drafts ? ' · <em>임시 저장 ' . (int) $drafts . '건</em>' : '') . '</p>';

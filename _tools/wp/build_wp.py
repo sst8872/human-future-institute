@@ -14,7 +14,7 @@ TH = os.path.join(OUT, 'inshnf')
 H = '<?=HNF_H?>'
 T = '<?=HNF_T?>'
 
-BOARDS = ['news-notice', 'news-stories', 'news-gallery', 'pub-insight',
+BOARDS = ['news-notice', 'news-stories', 'news-gallery', 'pub-insight', 'pub-curation',
           'pub-reports', 'pub-rules', 'pub-archive', 'research-results']
 EN = lambda slug: slug == 'en' or slug.startswith('en-')   # 영문 페이지(/en/…)
 SKIP = {'pub-rules-01'}   # 글로 옮김

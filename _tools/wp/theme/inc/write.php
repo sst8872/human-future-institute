@@ -69,6 +69,16 @@ function hnf_fields($slug) {
             ['photos', '사진', 'images', false, '양식 미리 보기 그림 등 (선택)'],
             ['files', '파일', 'files', true, '양식은 DOCX·HWP와 PDF를 함께 올리면 좋습니다'],
         ],
+        // HNF 큐레이션: 제목 칸에는 원출처 제목을 그대로. 분류(논문·책·기사·보도자료·정책·보고서)는 오른쪽에서
+        'pub-curation' => [
+            ['issue', '호수', 'line', true, '숫자만 쓰세요. 예: 6 → 「HNF CURATION No.6」'],
+            ['thumb', '대표 그림', 'image', true, '가로 2 : 세로 1 비율 권장. 그림 아래쪽에 반투명 상자가 겹치고 그 위에 제목이 나옵니다'],
+            ['intro', '소개', 'area', true, '150자 이내(띄어쓰기 포함). 「2026년 교육부가 발표한 ~로,」처럼 연도와 기관으로 시작해 「~이다」로. 요약·초록을 바탕으로, 중요한 개념·용어는 원문 그대로'],
+            ['q', '함께 생각해 볼 질문', 'line', true, '60자 이내. 학술적 표현의 「~하는가?」 꼴로, 자료의 핵심 내용을 읽은 뒤 함께 나눌 물음'],
+            ['tags', '키워드', 'line', false, '2~3개. 예: #AI기본법 #투명성 #고영향AI'],
+            ['apa', '출처 (APA)', 'area', true, 'APA 7판. 기울임은 *별표* 사이에. 저자 1~2명은 쉼표로, 3명 이상은 앞 두 명 + et al.(국내 자료는 「등」). 예: 교육부. (2026, 8월 27일). *보도자료 제목* [보도자료]. https://…'],
+            ['link', '자료 바로가기 주소', 'url', true, '원문이 있는 공식 주소(https://…). 카드의 「자료 바로가기 ↗」가 이 주소로 연결됩니다'],
+        ],
         'research-results' => [
             ['authors', '저자', 'line', true, '예: 윤회정, 박은미'],
             ['venue', '게재지·발표처', 'line', false, '예: 한국교육학연구 32(4), 2026 학술대회'],
@@ -257,6 +267,8 @@ function hnf_tpl_html($slug, $f) {
             return hnf_rules2html($g('rules'), $g('enact')) . $photos();
         case 'pub-archive':
             return hnf_txt2html($g('summary')) . $photos();
+        case 'pub-curation':
+            return '<p>' . esc_html($g('intro')) . '</p><p><b>Q.</b> ' . esc_html($g('q')) . '</p>' . ($g('tags') !== '' ? '<p>' . esc_html($g('tags')) . '</p>' : '') . '<p>' . hnf_apa($g('apa')) . '</p>';
         case 'research-results':
             return $info(['authors' => '저자', 'venue' => '게재지·발표처', 'pub_date' => '발행·발표', 'link' => '원문 링크']) . $sum() . $thumb() . $photos();
     }
@@ -396,6 +408,9 @@ function hnf_write_page() {
         echo '<div class="hnf-box"><label class="hnf-radio"><input type="checkbox" name="pin" value="1"' . checked($sticky, true, false) . '> <b>공지로 맨 위 고정</b></label></div>';
     }
     echo '</aside></div></form></div>';
+    // 글자 수 안내(넘으면 빨간 글자, 저장은 막지 않음)
+    $lim = ['pub-curation' => ['intro' => 150, 'q' => 60]][$slug] ?? [];
+    if ($lim) echo '<script>(function(L){Object.keys(L).forEach(function(k){var w=document.querySelector(\'.hnf-f[data-key="\'+k+\'"]\');if(!w)return;var i=w.querySelector("input,textarea"),c=document.createElement("p");c.className="hnf-help-t";w.appendChild(c);function u(){var n=i.value.length;c.textContent="지금 "+n+"자 / 권장 "+L[k]+"자 이내";c.style.color=n>L[k]?"#c62828":"";c.style.fontWeight=n>L[k]?"700":""}i.addEventListener("input",u);u()})})(' . wp_json_encode($lim) . ');</script>';
 }
 
 /* 저장 */
@@ -442,6 +457,7 @@ add_action('admin_post_hnf_write_save', function () {
         'post_date' => $post_date, 'post_date_gmt' => get_gmt_from_date($post_date), 'edit_date' => true,
         'post_content' => hnf_tpl_html($slug, $f), 'comment_status' => 'closed', 'ping_status' => 'closed'];
     if (!empty($f['summary'])) $arr['post_excerpt'] = $f['summary'];
+    elseif (!empty($f['intro'])) $arr['post_excerpt'] = $f['intro'];
     if ($id) { $arr['ID'] = $id; $id = wp_update_post(wp_slash($arr), true); }
     else $id = wp_insert_post(wp_slash($arr), true);
     if (is_wp_error($id)) wp_die($id->get_error_message());
