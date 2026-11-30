@@ -278,7 +278,7 @@ function hnf_cu_card($p, $feat = false) {
     if (!$feat) $h .= '<button type="button" class="cp-row" aria-expanded="false"><span class="cp-th"' . $bg . '>' . $tag . '</span><span class="cp-tx"><span class="cp-no">HNF CURATION ' . $no . '<time>' . $date . '</time></span><span class="cp-t">' . $title . '</span><span class="cp-q"><b>Q</b>' . esc_html($g('q')) . '</span><span class="cp-open">펼쳐 보기 ▾</span></span></button>';
     $h .= '<div class="cu-img"' . $bg . '>' . $tag . '<div class="cap"><p class="cu-no">HNF CURATION ' . $no . '<time>' . $date . '</time></p><h4 class="cu-t">' . $title . '</h4></div></div>';
     $h .= '<div class="cu-body"><p class="cu-intro">' . esc_html($g('intro')) . '</p>';
-    $h .= '<div class="cu-ask"><em>Q</em><p><small>함께 생각해 볼 질문</small>' . esc_html($g('q')) . '</p></div>' . $kw;
+    $h .= '<div class="cu-ask"><em>Q</em><p><small>함께 나눌 질문</small>' . esc_html($g('q')) . '</p></div>' . $kw;
     $h .= '<p class="cu-src"><b>출처</b>' . hnf_apa($g('apa')) . ($link ? ' <a class="cu-go" href="' . esc_url($link) . '" target="_blank" rel="noopener">자료 바로가기 ↗</a>' : '') . '</p></div></article>';
     return $h;
 }
