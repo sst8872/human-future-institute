@@ -35,7 +35,7 @@ h1 em{font-style:normal;color:var(--navy);position:relative}
 .row dd small{display:block;margin-top:6px;font-size:22px;font-weight:500;letter-spacing:0;color:#4a5368}
 .row dd .t{font-weight:500;color:var(--navy);margin-left:14px}
 /* 아래 신청 */
-.foot{bottom:150px;display:flex;gap:28px}
+.foot{bottom:190px;display:flex;gap:28px}
 .card{flex:1;display:flex;align-items:center;gap:26px;padding:24px 28px;background:rgba(255,255,255,.96);border-radius:6px}
 .card .qr{width:150px;height:150px;flex:none}
 .card .qr img{width:100%;height:100%;display:block}
@@ -43,9 +43,15 @@ h1 em{font-style:normal;color:var(--navy);position:relative}
 .card b i{font-style:normal;color:var(--gold)}
 .card p{margin-top:10px;font-size:17px;line-height:1.55;font-weight:500;color:#3d4659;word-break:keep-all}
 .card p span{display:block;font-family:P;color:var(--navy);font-weight:600;letter-spacing:.2px}
-.host{bottom:64px;display:flex;justify-content:space-between;align-items:center;color:rgba(255,255,255,.88);font-size:18px;font-weight:500;letter-spacing:.5px}
-.host b{font-weight:700;color:#fff;margin-left:10px}
-.host span{color:var(--gold2);letter-spacing:3px;font-size:15px;font-weight:600}
+/* 아래 흰 띠: 주최·주관(로고는 원래 색 그대로) */
+.host{position:absolute;left:0;right:0;bottom:0;height:128px;background:#fff;display:flex;align-items:center;justify-content:center;gap:64px;color:#0d1530;z-index:3}
+.host .g{display:flex;align-items:center;gap:16px}
+.host .lb{font-size:17px;font-weight:700;color:#8a6a1c;letter-spacing:4px;padding:5px 12px;border:1.5px solid #c9a24a;border-radius:3px}
+.host .cn{height:62px}
+.host .cn-t{font-size:25px;font-weight:700;letter-spacing:-.5px;line-height:1.25}
+.host .cn-t small{display:block;font-size:13px;font-weight:600;letter-spacing:.6px;color:#4a5878}
+.host .hn{height:58px}
+.host .sep{width:1px;height:56px;background:#d6d9e3}
 </style></head>
 <body><div class="poster">
   <div class="earth"></div>
@@ -62,7 +68,7 @@ h1 em{font-style:normal;color:var(--navy);position:relative}
   </div>
 
   <dl class="pad info">
-    <div class="row"><dt>일시</dt><dd>2026. 12. 11. (금)<span class="t">17:30 – 18:30</span></dd></div>
+    <div class="row"><dt>일시</dt><dd>2026. 11. 30. (월)<span class="t">19:00 – 20:00</span></dd></div>
     <div class="row"><dt>장소</dt><dd>온라인 (Zoom)</dd></div>
     <div class="row"><dt>발표</dt><dd>윤회정<small>인류와미래연구소 소장</small></dd></div>
     <div class="row"><dt>대상</dt><dd>대학 연구자 · 교원 · 예비교사<small>인류와 미래에 관심 있는 누구나</small></dd></div>
@@ -79,5 +85,5 @@ h1 em{font-style:normal;color:var(--navy);position:relative}
     </div>
   </div>
 
-  <div class="pad host"><div>주최<b>인류와미래연구소</b></div><span>INSHNF.COM</span></div>
+  <div class="host"><div class="g"><span class="lb">주최</span><img class="cn" src="cnue_symbol.png" alt="춘천교육대학교"><div class="cn-t">춘천교육대학교 초등교육연구원<small>CHUNCHEON NATIONAL UNIVERSITY OF EDUCATION</small></div></div><span class="sep"></span><div class="g"><span class="lb">주관</span><img class="hn" src="logo_color.png" alt="인류와미래연구소"></div></div>
 </div></body></html>
