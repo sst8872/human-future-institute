@@ -25,7 +25,7 @@ $D = [
  [2, '정책·보고서', '2026-11-27 09:00:00', 'curation-02.jpg', 'OECD Digital Education Outlook 2026: Exploring Effective Uses of Generative AI in Education',
   '2026년 OECD가 발표한 디지털 교육 전망 보고서로, 생성형 AI는 분명한 교수 원칙 아래 쓰일 때 학습을 돕는다고 분석한다. 교육적 지도 없이 쓰면 수행만 나아질 뿐 학습 향상(learning gains)으로 이어지지 않고, 메타인지적 나태의 위험이 있다고 본다.',
   '생성형 AI로 과제 수행 역량이 향상된다면 이를 진정한 향상이라 할 수 있는가?', '#생성형AI #학습효과 #OECD',
-  'OECD. (2026). *OECD digital education outlook 2026: Exploring effective uses of generative AI in education*. OECD Publishing. https://doi.org/10.1787/062a7394-en',
+  'OECD. (2026). *OECD digital education outlook 2026: Exploring effective uses of generative AI in education*. https://doi.org/10.1787/062a7394-en',
   'https://doi.org/10.1787/062a7394-en', '노트북 앞에서 생각에 잠긴 학습자'],
  [3, '정책·보고서', '2026-11-28 09:00:00', 'curation-03.jpg', '인공지능 발전과 신뢰 기반 조성 등에 관한 기본법',
   '2026년 1월 22일 시행된 인공지능 기본법으로, 인공지능의 건전한 발전과 신뢰 기반 조성에 필요한 기본 사항을 정한다. 인공지능, 고영향 인공지능, 생성형 인공지능을 정의하고, 생성형 AI 결과물 표시 등 투명성 확보 의무를 둔다.',
