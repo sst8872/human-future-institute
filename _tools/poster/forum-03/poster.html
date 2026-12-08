@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:P;src:url(Pretendard-Regular.otf);font-weight:400}
+@font-face{font-family:P;src:url(Pretendard-Medium.otf);font-weight:500}
+@font-face{font-family:P;src:url(Pretendard-SemiBold.otf);font-weight:600}
+@font-face{font-family:P;src:url(Pretendard-Bold.otf);font-weight:700}
+@font-face{font-family:P;src:url(Pretendard-ExtraBold.otf);font-weight:800}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1240px;height:1754px}
+body{font-family:P,sans-serif;-webkit-font-smoothing:antialiased}
+/* 제3차: 짙은 자주 바탕(1차 남색, 2차 청록) */
+.poster{position:relative;width:1240px;height:1754px;overflow:hidden;color:#fff;
+ background:radial-gradient(1000px 900px at 92% 8%,rgba(190,70,120,.38),rgba(190,70,120,0) 62%),radial-gradient(900px 800px at 0% 80%,rgba(92,30,80,.55),rgba(92,30,80,0) 70%),linear-gradient(180deg,#2b0f27 0%,#35122f 45%,#1b0819 100%)}
+/* 배경: 사람들 사이의 연결망(점과 선, net.svg) */
+.bg{position:absolute;inset:0;background:url(net.svg) 0 0/100% 100% no-repeat;-webkit-mask-image:linear-gradient(180deg,#000 0%,#000 45%,rgba(0,0,0,.35) 60%,transparent 72%);mask-image:linear-gradient(180deg,#000 0%,#000 45%,rgba(0,0,0,.35) 60%,transparent 72%)}
+/* 물음표 고리 무늬(안 씀) */
+.rings{position:absolute;right:-210px;top:120px;width:980px;height:980px;border-radius:50%;border:1px solid rgba(190,240,225,.16)}
+.rings::before,.rings::after{content:"";position:absolute;border-radius:50%;border:1px solid rgba(190,240,225,.12)}
+.rings::before{inset:120px}.rings::after{inset:250px;border-color:rgba(242,199,92,.22)}
+.qmark{position:absolute;right:40px;top:300px;font-size:620px;font-weight:800;line-height:1;color:rgba(242,199,92,.075);letter-spacing:-20px}
+.dots{position:absolute;inset:0;background-image:radial-gradient(rgba(200,245,230,.13) 1.2px,transparent 1.4px);background-size:28px 28px;-webkit-mask-image:linear-gradient(180deg,#000 0%,rgba(0,0,0,.25) 45%,transparent 70%);mask-image:linear-gradient(180deg,#000 0%,rgba(0,0,0,.25) 45%,transparent 70%)}
+.pad{position:absolute;left:96px;right:96px}
+.top{top:72px}
+.top .no{font-size:15px;font-weight:600;letter-spacing:4px;color:rgba(255,255,255,.75)}
+.top .no b{color:#f2c75c;font-weight:700}
+.head{top:200px}
+.kicker{display:flex;align-items:center;gap:18px;font-size:30px;font-weight:700;color:#f2c75c;letter-spacing:1px}
+.kicker::before{content:"";width:56px;height:2px;background:#f2c75c}
+h1{margin-top:30px;font-size:104px;line-height:1.16;font-weight:800;letter-spacing:-4px}
+h1 em{font-style:normal;color:#f2c75c}
+.en{margin-top:24px;font-size:20px;font-weight:500;letter-spacing:3.2px;color:rgba(245,215,228,.72)}
+/* 함께 나눌 질문 */
+.qs{top:640px;padding:26px 32px 24px;background:rgba(4,26,26,.42);border:1px solid rgba(190,240,225,.2);border-radius:6px}
+.qs h2{font-size:17px;font-weight:700;letter-spacing:5px;color:#f2c75c;margin-bottom:12px}
+.qs li{list-style:none;display:grid;grid-template-columns:58px 1fr;align-items:baseline;padding:7px 0;font-size:24px;font-weight:600;line-height:1.4;color:#fff;letter-spacing:-.4px}
+.qs li b{font-size:18px;font-weight:800;color:#f3a9c0;letter-spacing:1px}
+.lead{text-shadow:0 1px 8px rgba(0,0,0,.65);top:670px;font-size:25px;line-height:1.75;font-weight:500;color:rgba(252,238,244,.94);word-break:keep-all;letter-spacing:-.3px}
+.info{top:850px;border-top:2px solid rgba(255,255,255,.85)}
+.row{display:grid;grid-template-columns:150px 1fr;align-items:baseline;padding:20px 0;border-bottom:1px solid rgba(255,255,255,.2)}
+.row dt{font-size:20px;font-weight:700;color:#f2c75c;letter-spacing:6px}
+.row dd{font-size:36px;font-weight:700;letter-spacing:-1px}
+.row dd small{display:block;margin-top:6px;font-size:22px;font-weight:500;letter-spacing:0;color:rgba(245,215,228,.8)}
+.row dd .t{font-weight:500;color:#f6bccd;margin-left:14px}
+.foot{bottom:190px;display:flex;gap:28px}
+.card{flex:1;display:flex;align-items:flex-start;gap:28px}
+.card .qr{width:168px;height:168px;flex:none;padding:12px;background:#fff;border-radius:4px}
+.card .qr img{width:100%;height:100%;display:block}
+.card .qr.empty{background:transparent;border:2px dashed rgba(255,255,255,.45);display:flex;align-items:center;justify-content:center;text-align:center;font-size:17px;font-weight:600;line-height:1.45;color:rgba(255,255,255,.7)}
+.card b{display:block;margin-top:14px;font-size:30px;font-weight:800;letter-spacing:-.5px}
+.card b i{font-style:normal;color:#f2c75c}
+.card p{margin-top:10px;font-size:18px;line-height:1.55;font-weight:500;color:rgba(255,255,255,.88);word-break:keep-all}
+.card p span{display:block;color:#f2c75c;font-weight:600}
+.host{position:absolute;left:96px;right:96px;bottom:44px;display:flex;align-items:center;justify-content:center;gap:56px;padding-top:34px;border-top:1px solid rgba(255,255,255,.22)}
+.host .g{display:flex;align-items:center;gap:16px}
+.host .lb{font-size:16px;font-weight:700;color:#f2c75c;letter-spacing:4px;padding:5px 12px;border:1.5px solid rgba(242,199,92,.75);border-radius:3px}
+.host .cn{height:62px;width:243px}
+.host .cn-bar{width:1.5px;height:34px;background:rgba(255,255,255,.45);margin:0 2px}
+.host .cn-t{font-size:27px;font-weight:700;letter-spacing:-.5px}
+.host .hn{height:60px}
+.host .sep{width:1px;height:56px;background:rgba(255,255,255,.25)}
+</style></head>
+<body><div class="poster">
+  <div class="bg"></div>
+  <div class="pad top"><div class="no">WEEKLY FORUM <b>No.3</b></div></div>
+  <div class="pad head">
+    <div class="kicker">제3차 주간 포럼</div>
+    <h1>사회를 읽는<br><em>본질적 질문</em></h1>
+    <div class="en">FUNDAMENTAL QUESTIONS FOR READING SOCIETY</div>
+  </div>
+  <p class="pad lead">알고리즘이 판단을 대신하고 기술의 격차가 삶의 격차로 이어지는 시대, 우리는 일과 삶의 의미, 개인의 주체성, 공동체가 함께 짊어질 책무를 다시 묻게 됩니다. 이번 포럼에서는 사회를 읽는 본질적 질문을 함께 나누고자&nbsp;합니다. 관심 있는 분들의 많은 참여를 바랍니다.</p>
+  <dl class="pad info">
+    <div class="row"><dt>일시</dt><dd>2026. 12. 15. (화)<span class="t">17:30 – 18:30</span></dd></div>
+    <div class="row"><dt>장소</dt><dd>온라인 (Zoom)</dd></div>
+    <div class="row"><dt>발제</dt><dd>김지영<small>인류와미래연구소 미래혁신부장</small></dd></div>
+    <div class="row"><dt>대상</dt><dd>대학 연구자 · 교원 · 예비교사<small>인류와 미래에 관심 있는 누구나</small></dd></div>
+  </dl>
+  <div class="pad foot">
+    <div class="card">
+      <div class="qr"><img src="qr_apply.svg" alt=""></div>
+      <div><b><i>①</i> 참여 신청</b><p>사전 신청하신 분께<br>발표 자료를 보내 드립니다.<span>inshnf.com/event-apply</span></p></div>
+    </div>
+    <div class="card">
+      <div class="qr"><img src="qr_zoom.svg" alt=""></div>
+      <div><b><i>②</i> Zoom 바로 접속</b><p>회의 ID 859 3190 4705<br>QR로 들어오면 암호 없이 바로 참여</p></div>
+    </div>
+  </div>
+  <div class="host"><div class="g"><span class="lb">주최</span><img class="cn" src="cnue_signature_white.png" alt="춘천교육대학교"><span class="cn-bar"></span><div class="cn-t">초등교육연구원</div></div><span class="sep"></span><div class="g"><span class="lb">주관</span><img class="hn" src="logo_w.svg" alt="인류와미래연구소"></div></div>
+</div></body></html>
