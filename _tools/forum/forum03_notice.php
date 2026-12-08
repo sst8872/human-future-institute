@@ -1,15 +1,15 @@
 <?php
-/* 제3차 주간 포럼 공지(학술 행사) 올리기 — 2차 공지(글 435)와 같은 모양. 그림·PDF는 ~/hnf_setup/ */
+/* 제3차 포럼 공지(학술 행사) 올리기 — 2차 공지(글 435)와 같은 모양. 그림·PDF는 ~/hnf_setup/ */
 require_once ABSPATH . 'wp-admin/includes/file.php'; require_once ABSPATH . 'wp-admin/includes/media.php'; require_once ABSPATH . 'wp-admin/includes/image.php';
 $H = getenv('HOME') . '/hnf_setup/';
-$title = '제3차 주간 포럼 「사회를 읽는 본질적 질문」 참여 안내';
+$title = '제3차 포럼 「사회를 읽는 본질적 질문」 참여 안내';
 $old = get_posts(['title' => $title, 'post_type' => 'post', 'post_status' => 'any', 'posts_per_page' => 1]);
 $f = [
  'ev_date' => '2026. 12. 15.(화) 17:30~18:30',
  'ev_place' => '온라인(Zoom) · 접속 정보는 본문 아래 참고',
  'ev_target' => '대학 연구자, 교원, 예비교사 등 관심 있는 누구나',
  'ev_apply' => '홈페이지 참여 신청 (본문 「참여 신청」 참고)',
- 'body' => '인류와미래연구소 제3차 주간 포럼을 엽니다. 이번 포럼에서는 방담이 연구개발부장이 「사회를 읽는 본질적 질문」을 주제로 발제하고, 참석자 여러분과 함께 이야기를 나누고자 합니다.
+ 'body' => '인류와미래연구소 제3차 포럼을 엽니다. 이번 포럼에서는 방담이 연구개발부장이 「사회를 읽는 본질적 질문」을 주제로 발제하고, 참석자 여러분과 함께 이야기를 나누고자 합니다.
 
 ## 포럼 취지
 알고리즘이 판단을 대신하고 기술의 격차가 삶의 격차로 이어지는 시대, 우리는 일과 삶의 의미, 개인의 주체성, 공동체가 함께 짊어질 책무를 다시 묻게 됩니다. 이번 포럼에서는 사회를 읽는 본질적 질문을 함께 나누고자 합니다.
@@ -48,12 +48,12 @@ if ($old) { $id = $old[0]->ID; $f0 = get_post_meta($id, 'hnf_f', true); $f['phot
 else { $arr['post_date'] = $now; $arr['post_date_gmt'] = get_gmt_from_date($now); $id = wp_insert_post(wp_slash($arr), true); if (is_wp_error($id)) { echo $id->get_error_message(); exit; } $files = []; }
 if (getenv('HNF_NEW_POSTER')) { foreach (array_merge($f['photos'] ?? [], $files) as $o) wp_update_post(['ID' => $o, 'post_parent' => 0]); $f['photos'] = []; $files = []; }   // 포스터를 새 파일로 바꿀 때(옛 첨부는 떼기만)
 if (empty($f['photos'])) {
-  foreach (['Weekly_Forum_No3_Poster_1215.jpg', 'Weekly_Forum_No3_Poster_1215.pdf'] as $fn) {
+  foreach (['Forum_No3_Poster.jpg', 'Forum_No3_Poster.pdf'] as $fn) {
     $t = $H . $fn . '.tmp'; copy($H . $fn, $t);
     $a = media_handle_sideload(['name' => $fn, 'tmp_name' => $t], $id);
     if (is_wp_error($a)) { echo $a->get_error_message(); exit; }
-    wp_update_post(['ID' => $a, 'post_title' => 'Weekly Forum No.3 Poster']);
-    if (substr($fn, -3) === 'jpg') { $f['photos'] = [$a]; update_post_meta($a, '_wp_attachment_image_alt', '제3차 주간 포럼 포스터 — 사회를 읽는 본질적 질문, 2026. 12. 15.(화) 17:30, 온라인(Zoom)'); }
+    wp_update_post(['ID' => $a, 'post_title' => 'Forum No.3 Poster']);
+    if (substr($fn, -3) === 'jpg') { $f['photos'] = [$a]; update_post_meta($a, '_wp_attachment_image_alt', '제3차 포럼 포스터 — 사회를 읽는 본질적 질문, 2026. 12. 15.(화) 17:30, 온라인(Zoom)'); }
     else $files = [$a];
   }
 }

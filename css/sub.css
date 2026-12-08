@@ -781,7 +781,7 @@ a:hover>.cover,.cover:hover{transform:translateY(-6px);box-shadow:0 20px 36px rg
   .apply-submit .btn{width:100%}
 }
 
-/* 주간 포럼 「이번 주」 오른쪽: 길쭉한 사진 (2026-11-21, 동그라미 이름표 대신) */
+/* 포럼 「이번 주」 오른쪽: 길쭉한 사진 (2026-11-21, 동그라미 이름표 대신) */
 .next:has(.sp-photo){grid-template-columns:260px 1fr 200px}
 .next .sp.sp-photo{padding:0;min-height:320px;background:linear-gradient(180deg,rgba(11,22,51,.05) 50%,rgba(11,22,51,.45)),var(--bg) 62% center/cover}
 @media (max-width:1280px){
@@ -806,7 +806,7 @@ a:hover>.cover,.cover:hover{transform:translateY(-6px);box-shadow:0 20px 36px rg
   .apply-bar-act{align-self:stretch}
 }
 
-/* 주간 포럼 「이번 주」 오른쪽: 포스터 (2026-11-21) — 누르면 크게 */
+/* 포럼 「이번 주」 오른쪽: 포스터 (2026-11-21) — 누르면 크게 */
 .next:has(.sp-poster){grid-template-columns:260px 1fr 300px}
 .next .sp.sp-poster{display:block;position:relative;padding:18px;background:#eef0f5;overflow:hidden}
 .next .sp-poster img{display:block;width:100%;height:100%;object-fit:contain;object-position:center;transition:transform .4s;filter:drop-shadow(0 6px 14px rgba(13,21,48,.28))}

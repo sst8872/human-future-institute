@@ -115,3 +115,9 @@
 - 포스터 `_tools/poster/forum-03/poster.html`(짙은 자주, 배경 `bg_gpt.jpg` ChatGPT). 참여 신청 event `forum-03`, 첫 화면 배너 `images/event03_forum.jpg`, 지난 포럼 표에 2차(관점 「기술」)
 - 공지 「주요 내용」은 질문 문장을 그대로 쓰지 않고 넓은 주제를 **명사형**으로(사용자 지시, 「~하기」 금지)
 - **ChatGPT 그림 가져오기**: 이 크롬 프로필은 내려받기가 막혀 있음 → 그림을 탭에 원래 크기로 띄우고(`document.documentElement.innerHTML`로 img만, overflow hidden, 마우스는 hover로 그림 밖) 위·아래(margin-top -468px) 두 번 화면을 찍어(save_to_disk, scale 1) 이어 붙임. Zoom이 켜져 있으면 컴퓨터 화면 제어(Zoom 창을 감춤)는 쓰지 않음
+
+## 「주간 포럼」 → 「포럼」 (12-08 사용자 지시)
+- 사이트 전체에서 「주간 포럼」을 「포럼」으로(메뉴·페이지 제목·공지·신청·첫 화면·해시태그 #포럼·관리 화면). 포스터 글자도 「제N차 포럼」「FORUM No.N」, 파일 이름 `Forum_NoN_Poster.jpg/_s.jpg/.pdf`(옛 Weekly_Forum_* 은 지움)
+- 포럼 페이지 설명은 「매주 한 가지 물음으로」 → 「여러 물음으로 나누어 차례로」
+- DB는 `_tools/forum/rename_forum.php`(바꾸기 전 행은 서버 `~/hnf_setup/before_forum_rename.json`). 공지 글 주소(슬러그)도 새 제목으로, 옛 주소는 WordPress가 넘겨 줌
+- 아래 기록 속 「주간 포럼」「Weekly_Forum」은 그때 이름이라 그대로 둠

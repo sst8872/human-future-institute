@@ -1,6 +1,6 @@
 <?php
 /**
- * 행사 참여 신청 (주간 포럼 등) · 인사이트 집필 신청
+ * 행사 참여 신청 (포럼 등) · 인사이트 집필 신청
  * - 신청서: 원본 HTML event-apply.html · insight-apply.html 의 form.apply-form → admin-post.php?action=hnf_apply
  * - 신청 종류(event)마다 칸이 다름: hnf_apply_fields($event)
  * - 저장: 글 종류 hnf_apply(공개 안 함), 칸은 meta hnf_a
@@ -9,9 +9,9 @@
 
 function hnf_apply_events() {
     return [
-        'forum-01' => '제1차 주간 포럼 「인류와 미래 담론에 대한 연구소의 역할」 (2026. 11. 30.)',
-        'forum-02' => '제2차 주간 포럼 「기술이 묻는 본질적 질문」 (2026. 12. 8.)',
-        'forum-03' => '제3차 주간 포럼 「사회를 읽는 본질적 질문」 (2026. 12. 15.)',
+        'forum-01' => '제1차 포럼 「인류와 미래 담론에 대한 연구소의 역할」 (2026. 11. 30.)',
+        'forum-02' => '제2차 포럼 「기술이 묻는 본질적 질문」 (2026. 12. 8.)',
+        'forum-03' => '제3차 포럼 「사회를 읽는 본질적 질문」 (2026. 12. 15.)',
         'insight-writer' => 'HNF 인사이트 집필 신청',
     ];
 }

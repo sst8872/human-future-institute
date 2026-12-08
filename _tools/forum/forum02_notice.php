@@ -1,15 +1,15 @@
 <?php
-/* 제2차 주간 포럼 공지(학술 행사) 올리기 — 1차 공지(글 142)와 같은 모양. 그림·PDF는 ~/hnf_setup/ */
+/* 제2차 포럼 공지(학술 행사) 올리기 — 1차 공지(글 142)와 같은 모양. 그림·PDF는 ~/hnf_setup/ */
 require_once ABSPATH . 'wp-admin/includes/file.php'; require_once ABSPATH . 'wp-admin/includes/media.php'; require_once ABSPATH . 'wp-admin/includes/image.php';
 $H = getenv('HOME') . '/hnf_setup/';
-$title = '제2차 주간 포럼 「기술이 묻는 본질적 질문」 참여 안내';
+$title = '제2차 포럼 「기술이 묻는 본질적 질문」 참여 안내';
 $old = get_posts(['title' => $title, 'post_type' => 'post', 'post_status' => 'any', 'posts_per_page' => 1]);
 $f = [
  'ev_date' => '2026. 12. 8.(화) 19:00~20:00',
  'ev_place' => '온라인(Zoom) · 접속 정보는 본문 아래 참고',
  'ev_target' => '대학 연구자, 교원, 예비교사 등 관심 있는 누구나',
  'ev_apply' => '홈페이지 참여 신청 (본문 「참여 신청」 참고)',
- 'body' => '인류와미래연구소 제2차 주간 포럼을 엽니다. 이번 포럼에서는 박은미 기획운영부장이 「기술이 묻는 본질적 질문」을 주제로 발제하고, 참석자 여러분과 함께 이야기를 나누고자 합니다.
+ 'body' => '인류와미래연구소 제2차 포럼을 엽니다. 이번 포럼에서는 박은미 기획운영부장이 「기술이 묻는 본질적 질문」을 주제로 발제하고, 참석자 여러분과 함께 이야기를 나누고자 합니다.
 
 ## 포럼 취지
 인공지능이 데이터로 지식을 만들고 판단까지 대신하는 시대, 기술은 우리에게 인간의 지능은 무엇이며 인간과 기계의 경계는 어디인지를 묻고 있습니다. 이번 포럼에서는 기술이 던지는 이 본질적 질문을 함께 나누고자 합니다.
@@ -47,12 +47,12 @@ $arr = ['post_type' => 'post', 'post_status' => 'publish', 'post_title' => $titl
 if ($old) { $id = $old[0]->ID; $f0 = get_post_meta($id, 'hnf_f', true); $f['photos'] = $f0['photos'] ?? []; $files = get_post_meta($id, 'hnf_files', true) ?: []; $arr['ID'] = $id; }
 else { $arr['post_date'] = $now; $arr['post_date_gmt'] = get_gmt_from_date($now); $id = wp_insert_post(wp_slash($arr), true); if (is_wp_error($id)) { echo $id->get_error_message(); exit; } $files = []; }
 if (empty($f['photos'])) {
-  foreach (['Weekly_Forum_No2_Poster.jpg', 'Weekly_Forum_No2_Poster.pdf'] as $fn) {
+  foreach (['Forum_No2_Poster.jpg', 'Forum_No2_Poster.pdf'] as $fn) {
     $t = $H . $fn . '.tmp'; copy($H . $fn, $t);
     $a = media_handle_sideload(['name' => $fn, 'tmp_name' => $t], $id);
     if (is_wp_error($a)) { echo $a->get_error_message(); exit; }
-    wp_update_post(['ID' => $a, 'post_title' => 'Weekly Forum No.2 Poster']);
-    if (substr($fn, -3) === 'jpg') { $f['photos'] = [$a]; update_post_meta($a, '_wp_attachment_image_alt', '제2차 주간 포럼 포스터 — 기술이 묻는 본질적 질문, 2026. 12. 8.(화) 19:00, 온라인(Zoom)'); }
+    wp_update_post(['ID' => $a, 'post_title' => 'Forum No.2 Poster']);
+    if (substr($fn, -3) === 'jpg') { $f['photos'] = [$a]; update_post_meta($a, '_wp_attachment_image_alt', '제2차 포럼 포스터 — 기술이 묻는 본질적 질문, 2026. 12. 8.(화) 19:00, 온라인(Zoom)'); }
     else $files = [$a];
   }
 }
