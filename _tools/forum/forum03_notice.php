@@ -9,7 +9,7 @@ $f = [
  'ev_place' => '온라인(Zoom) · 접속 정보는 본문 아래 참고',
  'ev_target' => '대학 연구자, 교원, 예비교사 등 관심 있는 누구나',
  'ev_apply' => '홈페이지 참여 신청 (본문 「참여 신청」 참고)',
- 'body' => '인류와미래연구소 제3차 주간 포럼을 엽니다. 이번 포럼에서는 김지영 미래혁신부장이 「사회를 읽는 본질적 질문」을 주제로 발제하고, 참석자 여러분과 함께 이야기를 나누고자 합니다.
+ 'body' => '인류와미래연구소 제3차 주간 포럼을 엽니다. 이번 포럼에서는 방담이 연구개발부장이 「사회를 읽는 본질적 질문」을 주제로 발제하고, 참석자 여러분과 함께 이야기를 나누고자 합니다.
 
 ## 포럼 취지
 알고리즘이 판단을 대신하고 기술의 격차가 삶의 격차로 이어지는 시대, 우리는 일과 삶의 의미, 개인의 주체성, 공동체가 함께 짊어질 책무를 다시 묻게 됩니다. 이번 포럼에서는 사회를 읽는 본질적 질문을 함께 나누고자 합니다.
@@ -23,7 +23,7 @@ $f = [
 ## 진행 방식
 - 주최: 춘천교육대학교 초등교육연구원
 - 주관: 인류와미래연구소
-- 발제: 김지영 (인류와미래연구소 미래혁신부장)
+- 발제: 방담이 (인류와미래연구소 연구개발부장)
 - Zoom 화상회의로 진행하며, 발제 뒤 질의응답과 자유 토론이 이어집니다.
 
 관심 있는 분들의 많은 참여를 바랍니다.
@@ -46,8 +46,9 @@ $arr = ['post_type' => 'post', 'post_status' => 'publish', 'post_title' => $titl
   'post_content' => '', 'comment_status' => 'closed', 'ping_status' => 'closed'];
 if ($old) { $id = $old[0]->ID; $f0 = get_post_meta($id, 'hnf_f', true); $f['photos'] = $f0['photos'] ?? []; $files = get_post_meta($id, 'hnf_files', true) ?: []; $arr['ID'] = $id; }
 else { $arr['post_date'] = $now; $arr['post_date_gmt'] = get_gmt_from_date($now); $id = wp_insert_post(wp_slash($arr), true); if (is_wp_error($id)) { echo $id->get_error_message(); exit; } $files = []; }
+if (getenv('HNF_NEW_POSTER')) { foreach (array_merge($f['photos'] ?? [], $files) as $o) wp_update_post(['ID' => $o, 'post_parent' => 0]); $f['photos'] = []; $files = []; }   // 포스터를 새 파일로 바꿀 때(옛 첨부는 떼기만)
 if (empty($f['photos'])) {
-  foreach (['Weekly_Forum_No3_Poster.jpg', 'Weekly_Forum_No3_Poster.pdf'] as $fn) {
+  foreach (['Weekly_Forum_No3_Poster_1215.jpg', 'Weekly_Forum_No3_Poster_1215.pdf'] as $fn) {
     $t = $H . $fn . '.tmp'; copy($H . $fn, $t);
     $a = media_handle_sideload(['name' => $fn, 'tmp_name' => $t], $id);
     if (is_wp_error($a)) { echo $a->get_error_message(); exit; }

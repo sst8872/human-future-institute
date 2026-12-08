@@ -111,7 +111,7 @@
 - **다음 포럼도 같은 순서**: 포스터 → 공지 글(고정 바꾸기) → event-forum 다음 상자·지난 표 → event-apply 제목·일시·발제·event 키 + apply.php 키 + 페이지 164 제목 → index 행사안내 배너
 
 ## 제3차 주간 포럼 (12-08 게시)
-- 「사회를 읽는 본질적 질문」(보고서 Ⅲ장) 2026. 12. 15.(화) 17:30~18:30, Zoom 859 3190 4705, 발제 김지영(미래혁신부장). 공지 글 442(고정, 2차 435 고정 풂), 포스터 그림 443·PDF 444, 스크립트 `_tools/forum/forum03_notice.php`
+- 「사회를 읽는 본질적 질문」(보고서 Ⅲ장) 2026. 12. 15.(화) 17:30~18:30, Zoom 859 3190 4705, 발제 **방담이(연구개발부장)** — 12-08 김지영에서 바뀜. 공지 글 442(고정, 2차 435 고정 풂), 포스터는 발제자를 고쳐 새 이름 `Weekly_Forum_No3_Poster_1215.*`로 다시 올림, 스크립트 `_tools/forum/forum03_notice.php`
 - 포스터 `_tools/poster/forum-03/poster.html`(짙은 자주, 배경 `bg_gpt.jpg` ChatGPT). 참여 신청 event `forum-03`, 첫 화면 배너 `images/event03_forum.jpg`, 지난 포럼 표에 2차(관점 「기술」)
 - 공지 「주요 내용」은 질문 문장을 그대로 쓰지 않고 넓은 주제를 **명사형**으로(사용자 지시, 「~하기」 금지)
 - **ChatGPT 그림 가져오기**: 이 크롬 프로필은 내려받기가 막혀 있음 → 그림을 탭에 원래 크기로 띄우고(`document.documentElement.innerHTML`로 img만, overflow hidden, 마우스는 hover로 그림 밖) 위·아래(margin-top -468px) 두 번 화면을 찍어(save_to_disk, scale 1) 이어 붙임. Zoom이 켜져 있으면 컴퓨터 화면 제어(Zoom 창을 감춤)는 쓰지 않음
