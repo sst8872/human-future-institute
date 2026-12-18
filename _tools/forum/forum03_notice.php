@@ -48,11 +48,11 @@ if ($old) { $id = $old[0]->ID; $f0 = get_post_meta($id, 'hnf_f', true); $f['phot
 else { $arr['post_date'] = $now; $arr['post_date_gmt'] = get_gmt_from_date($now); $id = wp_insert_post(wp_slash($arr), true); if (is_wp_error($id)) { echo $id->get_error_message(); exit; } $files = []; }
 if (getenv('HNF_NEW_POSTER')) { foreach (array_merge($f['photos'] ?? [], $files) as $o) wp_update_post(['ID' => $o, 'post_parent' => 0]); $f['photos'] = []; $files = []; }   // 포스터를 새 파일로 바꿀 때(옛 첨부는 떼기만)
 if (empty($f['photos'])) {
-  foreach (['Forum_No3_Poster.jpg', 'Forum_No3_Poster.pdf'] as $fn) {
+  foreach (['3rd_Forum_Poster.jpg', '3rd_Forum_Poster.pdf'] as $fn) {
     $t = $H . $fn . '.tmp'; copy($H . $fn, $t);
     $a = media_handle_sideload(['name' => $fn, 'tmp_name' => $t], $id);
     if (is_wp_error($a)) { echo $a->get_error_message(); exit; }
-    wp_update_post(['ID' => $a, 'post_title' => 'Forum No.3 Poster']);
+    wp_update_post(['ID' => $a, 'post_title' => '3rd Forum Poster']);
     if (substr($fn, -3) === 'jpg') { $f['photos'] = [$a]; update_post_meta($a, '_wp_attachment_image_alt', '제3차 포럼 포스터 — 사회를 읽는 본질적 질문, 2026. 12. 15.(화) 17:30, 온라인(Zoom)'); }
     else $files = [$a];
   }

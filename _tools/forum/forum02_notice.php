@@ -47,11 +47,11 @@ $arr = ['post_type' => 'post', 'post_status' => 'publish', 'post_title' => $titl
 if ($old) { $id = $old[0]->ID; $f0 = get_post_meta($id, 'hnf_f', true); $f['photos'] = $f0['photos'] ?? []; $files = get_post_meta($id, 'hnf_files', true) ?: []; $arr['ID'] = $id; }
 else { $arr['post_date'] = $now; $arr['post_date_gmt'] = get_gmt_from_date($now); $id = wp_insert_post(wp_slash($arr), true); if (is_wp_error($id)) { echo $id->get_error_message(); exit; } $files = []; }
 if (empty($f['photos'])) {
-  foreach (['Forum_No2_Poster.jpg', 'Forum_No2_Poster.pdf'] as $fn) {
+  foreach (['2nd_Forum_Poster.jpg', '2nd_Forum_Poster.pdf'] as $fn) {
     $t = $H . $fn . '.tmp'; copy($H . $fn, $t);
     $a = media_handle_sideload(['name' => $fn, 'tmp_name' => $t], $id);
     if (is_wp_error($a)) { echo $a->get_error_message(); exit; }
-    wp_update_post(['ID' => $a, 'post_title' => 'Forum No.2 Poster']);
+    wp_update_post(['ID' => $a, 'post_title' => '2nd Forum Poster']);
     if (substr($fn, -3) === 'jpg') { $f['photos'] = [$a]; update_post_meta($a, '_wp_attachment_image_alt', '제2차 포럼 포스터 — 기술이 묻는 본질적 질문, 2026. 12. 8.(화) 19:00, 온라인(Zoom)'); }
     else $files = [$a];
   }

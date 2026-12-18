@@ -121,3 +121,8 @@
 - 포럼 페이지 설명은 「매주 한 가지 물음으로」 → 「여러 물음으로 나누어 차례로」
 - DB는 `_tools/forum/rename_forum.php`(바꾸기 전 행은 서버 `~/hnf_setup/before_forum_rename.json`). 공지 글 주소(슬러그)도 새 제목으로, 옛 주소는 WordPress가 넘겨 줌
 - 아래 기록 속 「주간 포럼」「Weekly_Forum」은 그때 이름이라 그대로 둠
+
+## 포럼 영문 회차 표기 1st·2nd·3rd (12-18 사용자 지시)
+- 영문 표기만 서수로: 포스터 꼭대기 「1st FORUM」(회차 글자만 금색), 포럼 페이지 날짜 상자 「3rd FORUM」. 한글 「제N차 포럼」은 그대로
+- 포스터 파일 이름 `1st_Forum_Poster.jpg/_s.jpg/.pdf`(2nd, 3rd 같음), 첨부 제목 「1st Forum Poster」. 스크립트 `_tools/forum/ordinal_posters.php`
+- 다음 포럼부터: 4th, 5th … (11th·12th·13th, 21st·22nd·23rd 주의)
