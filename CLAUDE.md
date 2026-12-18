@@ -126,3 +126,8 @@
 - 영문 표기만 서수로: 포스터 꼭대기 「1st FORUM」(회차 글자만 금색), 포럼 페이지 날짜 상자 「3rd FORUM」. 한글 「제N차 포럼」은 그대로
 - 포스터 파일 이름 `1st_Forum_Poster.jpg/_s.jpg/.pdf`(2nd, 3rd 같음), 첨부 제목 「1st Forum Poster」. 스크립트 `_tools/forum/ordinal_posters.php`
 - 다음 포럼부터: 4th, 5th … (11th·12th·13th, 21st·22nd·23rd 주의)
+
+## 제4차 포럼 (12-18 게시)
+- 「교육을 위한 본질적 질문」(보고서 Ⅳ장) 2026. 12. 22.(화) 17:30~18:30, Zoom 846 0117 3104, 발제 윤회정(소장). 공지 글 468(고정, 3차 442 고정 풂), 포스터 그림 469·PDF 470, 스크립트 `_tools/forum/forum04_notice.php`
+- 포스터 `_tools/poster/forum-04/poster.html`(짙은 숲빛 초록, 배경 `bg_gpt.jpg` ChatGPT: 펼친 책에서 자라나는 빛의 가지). 파일 `4th_Forum_Poster.*`. 참여 신청 event `forum-04`, 첫 화면 배너 `images/event04_forum.jpg`, 지난 포럼 표에 3차(관점 「인문과 사회」)
+- 배포 스크립트(rsync -e ssh)가 랩탑의 새 안전장치에 막힘 → 사용자 승인 뒤 `CLAUDE_ALLOW_CODE=1 bash _tools/wp/deploy_wp.sh $HOME/k`(12-18 승인)
