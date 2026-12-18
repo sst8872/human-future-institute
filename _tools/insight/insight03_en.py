@@ -32,7 +32,7 @@ Even after reading the draft, however, I am still not sure what this foundationa
 I intend to keep asking students to explain the reports they wrote. Even if they find it hard at first, explaining in their own words reveals what they understand and what they do not. That is something I cannot learn just by reading the report. Asking for a first draft along with the revised version could also help, since it shows how a student’s thinking has changed.
 
 Above all, I think we need to tell students first that it is all right to be wrong. Only by voicing their own ideas, getting things wrong, and revising them will they be able to say what they think without checking with AI. I will keep asking my students to write reports that contain their own thinking, even if a little awkwardly. Writing like that takes time. And I believe that time is exactly the time in which we learn.""",
-refs_en="""Kim, J.M., & Yu, G.S. (2026). University AI use ethics guidelines [in Korean]. Korean Council for University Education. https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=333&boardSeq=107002&lev=0&m=0303
+refs_en="""Kim, J.M., & Yoo, G.S. (2026). University AI use ethics guidelines [in Korean]. Korean Council for University Education. https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=333&boardSeq=107002&lev=0&m=0303
 Ministry of Education. (2026, December 16). Release of the draft revision of the Ethical Principles for Artificial Intelligence in Education [in Korean]. https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=294&boardSeq=108103&lev=0&m=020402
 OECD. (2026). OECD digital education outlook 2026: Exploring effective uses of generative AI in education. OECD Publishing. https://doi.org/10.1787/062a7394-en""",
 )
