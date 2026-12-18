@@ -38,7 +38,7 @@ $D = [
   'Burns, M., Winthrop, R., et al. (2026). *A new direction for students in an AI world: Prosper, prepare, protect*. Brookings Institution. https://www.brookings.edu/articles/a-new-direction-for-students-in-an-ai-world-prosper-prepare-protect/',
   'https://www.brookings.edu/articles/a-new-direction-for-students-in-an-ai-world-prosper-prepare-protect/', '책상 위에 펼친 공책과 연필'],
  [12, '정책·보고서', '2026-12-13 09:00:00', 'curation-12.jpg', 'Empowering Learners for the Age of AI: An AI Literacy Framework for Primary and Secondary Education',
-  '2026년 유럽연합 집행위원회와 OECD가 공동으로 발표한 초·중등 AI 리터러시 프레임워크로, 4개 영역 19개 역량을 제시한다. PISA 2029에서 새로 평가하는 미디어와 AI 리터러시 영역의 평가에 기여한다.',
+  '2026년 유럽연합 집행위원회와 OECD가 함께 발표한 초·중등 AI 리터러시 프레임워크로, 4개 영역 19개 역량을 제시한다. 이 프레임워크는 PISA 2029에 새로 도입되는 미디어와 AI 리터러시 평가에도 활용된다.',
   'AI 리터러시를 평가할 때 측정하기 어려운 역량은 무엇인가?', '#AI리터러시 #PISA2029 #OECD',
   'OECD, European Union. (2026). *Empowering learners for the age of AI: An AI literacy framework for primary and secondary education*. OECD Publishing. https://doi.org/10.1787/65cd27d4-en',
   'https://www.oecd.org/en/publications/empowering-learners-for-the-age-of-ai_65cd27d4-en.html', '회로 기판'],
