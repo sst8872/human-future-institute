@@ -55,7 +55,7 @@ function hnf_og() {
         if ($t !== '') $desc = mb_substr(preg_replace('/\s+/u', ' ', preg_replace('/[#*\-]+ ?/u', '', $t)), 0, 110);
     }
     $img = HNF_T . '/images/og-home-v2.jpg';
-    $loc = 'ko_KR'; $alt = '인류와미래연구소 홈페이지 첫 화면'; $type = is_singular('post') ? 'article' : 'website';
+    $iw = '1200'; $ih = '630'; $loc = 'ko_KR'; $alt = '인류와미래연구소 홈페이지 첫 화면'; $type = is_singular('post') ? 'article' : 'website';
     // 영문 Insight 글(/en/insight/<번호>/)은 영문 제목·요약·영문 표지 그림으로 (2026-12-18)
     $no = (int) get_query_var('hnf_no');
     if ($no) {
@@ -64,7 +64,7 @@ function hnf_og() {
             $title = $ef['title_en'] . ' | Institute for Humanity & Future';
             if (!empty($ef['summary_en'])) $desc = mb_substr(preg_replace('/\s+/u', ' ', $ef['summary_en']), 0, 160);
             $th = (int) ($ef['thumb_en'] ?? 0);
-            if ($th && ($u = wp_get_attachment_image_url($th, 'large'))) { $img = $u; $alt = $ef['title_en']; }
+            if ($th && ($src = wp_get_attachment_image_src($th, 'large'))) { [$img, $iw, $ih] = $src; $alt = $ef['title_en']; }
             $loc = 'en_US'; $type = 'article';
         }
     }
@@ -72,7 +72,7 @@ function hnf_og() {
     $m = [
         ['property', 'og:type', $type], ['property', 'og:site_name', $site],
         ['property', 'og:title', $title], ['property', 'og:description', $desc], ['property', 'og:url', $url],
-        ['property', 'og:image', $img], ['property', 'og:image:width', $loc === 'en_US' ? '1024' : '1200'], ['property', 'og:image:height', $loc === 'en_US' ? '683' : '630'],
+        ['property', 'og:image', $img], ['property', 'og:image:width', (string) $iw], ['property', 'og:image:height', (string) $ih],
         ['property', 'og:image:alt', $alt], ['property', 'og:locale', $loc],
         ['name', 'twitter:card', 'summary_large_image'], ['name', 'twitter:image', $img],
     ];
