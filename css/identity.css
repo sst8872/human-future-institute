@@ -144,7 +144,7 @@
 .more.light{color:#fff}
 .circle-btn:hover{border-color:var(--gold);color:var(--ink)}
 
-/* ---------- 02 주간 인사이트 ---------- */
+/* ---------- 02 HNF 인사이트(격주) ---------- */
 .rp-swiper .swiper-slide{background:var(--paper);border:1px solid var(--paper-line)}
 .rp-img{position:relative}
 .rp-img::after{content:"";position:absolute;left:0;bottom:0;width:72px;height:4px;background:var(--gold)}

@@ -5,7 +5,7 @@
  */
 define('HNF_T', get_template_directory_uri());
 define('HNF_H', untrailingslashit(home_url()));
-define('HNF_VER', '20261208a');
+define('HNF_VER', '20261218a');
 
 require __DIR__ . '/inc/boards.php';
 require __DIR__ . '/inc/admin.php';
@@ -134,7 +134,7 @@ function hnf_notices_json() {
     return wp_json_encode($out, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG);
 }
 
-/* 첫 화면: 주간 인사이트 슬라이드 (예시 글이 아닌 실제 인사이트가 있을 때만) */
+/* 첫 화면: HNF 인사이트(격주) 슬라이드 (예시 글이 아닌 실제 인사이트가 있을 때만) */
 function hnf_has_insight() {
     $top = get_category_by_slug('pub-insight');
     if (!$top) return false;

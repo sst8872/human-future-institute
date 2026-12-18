@@ -204,7 +204,7 @@
     { cat: '학술 행사', title: '2026 학술대회 사전 등록 안내', date: '2026.11.15' },
     { cat: '학술 행사', title: '2026 학술대회 발표 신청 안내', date: '2026.11.10' },
     { cat: '일반', title: '연계 사업 및 업무협약(MOU) 제안 접수 안내', date: '2026.11.08' },
-    { cat: '일반', title: 'Weekly Insight 필진 모집', date: '2026.10.25' }
+    { cat: '일반', title: 'HNF 인사이트 필진 모집', date: '2026.10.25' }
   ];
   const PIN = '<svg class="pin" viewBox="0 0 24 24"><path d="M4 10v4h3l7 4V6L7 10z"/><path d="M17 9c1 1 1 5 0 6"/></svg>';
   const list = $('#noticeList');
