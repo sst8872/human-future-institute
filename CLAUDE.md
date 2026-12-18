@@ -133,3 +133,9 @@
 - 포스터 `_tools/poster/forum-04/poster.html`(짙은 숲빛 초록, 배경 `bg_gpt.jpg` ChatGPT: 펼친 책에서 자라나는 빛의 가지). 파일 `4th_Forum_Poster.*`. 참여 신청 event `forum-04`, 첫 화면 배너 `images/event04_forum.jpg`, 지난 포럼 표에 3차(관점 「인문과 사회」)
 - 공지 468의 등록일·수정일은 사용자 지시로 2026-12-16 09:00, 1·2·3차 공지(142·435·442)와 신청 페이지 164의 수정 시각도 같은 때로 맞춤(공지 목록 「최종 수정일」 2026.12.16)
 - 배포 스크립트(rsync -e ssh)가 랩탑의 새 안전장치에 막힘 → 사용자 승인 뒤 `CLAUDE_ALLOW_CODE=1 bash _tools/wp/deploy_wp.sh $HOME/k`(12-18 승인)
+
+## HNF 인사이트 3호·격주 발행 (12-18)
+- 3호 「AI 시대, 스스로 생각하며 느리게 학습한다는 것」 필자 방담이(연구개발부장, 가톨릭대학교 학부대학 교수), 글 498, 그림 499(`_tools/insight/insight03-cover.png`, ChatGPT 인상주의 유화풍 겨울 도서관 — 화가 이름·명화 소재를 넣으면 ChatGPT가 거절하므로 「impressionist oil painting」 화풍만 적음, 꽃병은 사용자 지시로 뺌). 스크립트 `_tools/insight/insight03.php`(meta `hnf_ins_no`=3), 원고·문체 규칙 `_tools/insight/insight03_draft.md`
+- **3호 날짜는 우선 2026-12-18 21:00, 사용자가 나중에 바꾸기로 함.** 2호(354) 날짜는 2026-12-14 09:00(수정 시각도)
+- 인사이트는 **격주 발행**(사용자 지시): pub-insight 머리 문구 「격주로 발행되며」, 첫 화면 영문 「HNF Biweekly Insight」, 예시 공지 「HNF 인사이트 필진 모집」
+- 원고는 사용자가 「AI가 쓴 글 같다」를 여러 번 짚어 고침 — 다음 호도 `insight03_draft.md` 끝의 문체 규칙을 따른다
