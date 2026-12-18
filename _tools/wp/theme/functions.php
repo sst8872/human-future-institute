@@ -5,7 +5,7 @@
  */
 define('HNF_T', get_template_directory_uri());
 define('HNF_H', untrailingslashit(home_url()));
-define('HNF_VER', '20261218a');
+define('HNF_VER', '20261218b');
 
 require __DIR__ . '/inc/boards.php';
 require __DIR__ . '/inc/admin.php';
@@ -54,13 +54,26 @@ function hnf_og() {
         $t = is_array($f) ? trim(wp_strip_all_tags((string) ($f['summary'] ?? $f['body'] ?? ''))) : '';
         if ($t !== '') $desc = mb_substr(preg_replace('/\s+/u', ' ', preg_replace('/[#*\-]+ ?/u', '', $t)), 0, 110);
     }
-    $url = (is_ssl() ? 'https://' : 'http://') . $_SERVER['HTTP_HOST'] . strtok($_SERVER['REQUEST_URI'], '?');
     $img = HNF_T . '/images/og-home-v2.jpg';
+    $loc = 'ko_KR'; $alt = '인류와미래연구소 홈페이지 첫 화면'; $type = is_singular('post') ? 'article' : 'website';
+    // 영문 Insight 글(/en/insight/<번호>/)은 영문 제목·요약·영문 표지 그림으로 (2026-12-18)
+    $no = (int) get_query_var('hnf_no');
+    if ($no) {
+        $ef = get_post_meta($no, 'hnf_f', true);
+        if (is_array($ef) && !empty($ef['title_en'])) {
+            $title = $ef['title_en'] . ' | Institute for Humanity & Future';
+            if (!empty($ef['summary_en'])) $desc = mb_substr(preg_replace('/\s+/u', ' ', $ef['summary_en']), 0, 160);
+            $th = (int) ($ef['thumb_en'] ?? 0);
+            if ($th && ($u = wp_get_attachment_image_url($th, 'large'))) { $img = $u; $alt = $ef['title_en']; }
+            $loc = 'en_US'; $type = 'article';
+        }
+    }
+    $url = (is_ssl() ? 'https://' : 'http://') . $_SERVER['HTTP_HOST'] . strtok($_SERVER['REQUEST_URI'], '?');
     $m = [
-        ['property', 'og:type', is_singular('post') ? 'article' : 'website'], ['property', 'og:site_name', $site],
+        ['property', 'og:type', $type], ['property', 'og:site_name', $site],
         ['property', 'og:title', $title], ['property', 'og:description', $desc], ['property', 'og:url', $url],
-        ['property', 'og:image', $img], ['property', 'og:image:width', '1200'], ['property', 'og:image:height', '630'],
-        ['property', 'og:image:alt', '인류와미래연구소 홈페이지 첫 화면'], ['property', 'og:locale', 'ko_KR'],
+        ['property', 'og:image', $img], ['property', 'og:image:width', $loc === 'en_US' ? '1024' : '1200'], ['property', 'og:image:height', $loc === 'en_US' ? '683' : '630'],
+        ['property', 'og:image:alt', $alt], ['property', 'og:locale', $loc],
         ['name', 'twitter:card', 'summary_large_image'], ['name', 'twitter:image', $img],
     ];
     foreach ($m as [$k, $n, $v]) echo '<meta ' . $k . '="' . $n . '" content="' . esc_attr(html_entity_decode($v, ENT_QUOTES, 'UTF-8')) . "\">\n";

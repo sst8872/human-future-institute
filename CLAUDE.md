@@ -139,4 +139,5 @@
 - **3호 날짜는 우선 2026-12-18 21:00, 사용자가 나중에 바꾸기로 함.** 2호(354) 날짜는 2026-12-14 09:00(수정 시각도)
 - 인사이트는 **격주 발행**(사용자 지시): pub-insight 머리 문구 「격주로 발행되며」, 첫 화면 영문 「HNF Biweekly Insight」, 예시 공지 「HNF 인사이트 필진 모집」
 - 3호 영문판(12-18): `_tools/insight/insight03_en.py`→`insight03_en.php`, 영문 표지 그림 500(`insight03-cover-en.png`, 「AI-generated image」). 참고 문헌 유길상은 DBpia·한국정보기술학회 기록대로 「Yoo, G.S.」, 김자미는 고려대 기록 「Kim, J.M.」
+- 영문 Insight 글(/en/insight/<번호>/) 링크 미리보기: `hnf_og()`가 title_en·summary_en·thumb_en 그림·en_US로(12-18). 1·2호 영문 번역 다듬기 `_tools/en/en_fix_1218.php`(DB 문장만 바꿈)
 - 원고는 사용자가 「AI가 쓴 글 같다」를 여러 번 짚어 고침 — 다음 호도 `insight03_draft.md` 끝의 문체 규칙을 따른다
