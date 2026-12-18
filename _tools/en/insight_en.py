@@ -64,8 +64,8 @@ Miao, F., & Holmes, W. (2023). Guidance for generative AI in education and resea
 Ministry of Education. (2022a, November 18). This is how the 2022 revised curriculum changes! (1) Korean, English, social studies, and science [in Korean]. Korea Policy Briefing. https://www.korea.kr/news/policyNewsView.do?newsId=148908450
 Ministry of Education. (2022b). General guidelines for the elementary and secondary school curriculum (Ministry of Education Notice No. 2022-33, Separate Volume 1) [in Korean]. Ministry of Education.
 Ministry of Education. (2023). Realizing personalized education for all: Digital-based education innovation plan [in Korean]. https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72769&boardSeq=94551&lev=0
-Ministry of Education. (2026a). 2026 implementation plan for the program supporting the development of basic AI curricula at universities [in Korean]. https://www.kcue.or.kr/_upload/news/2026/02/24/application_42700dc16bdc32822c7e93d1d2759cfe.pdf
-Ministry of Education. (2026b, August 5). Leaping toward a nation of irreplaceable talent through "education for everyone's future" (Work plan for the second half of 2026) [in Korean]. https://eiec.kdi.re.kr/policy/materialView.do?num=285117
+Ministry of Education. (2026a). 2026 implementation plan for the program supporting the development of basic AI curricula at universities [in Korean]. https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=294&boardSeq=105401&lev=0
+Ministry of Education. (2026b, August 5). Leaping toward a nation of irreplaceable talent through "education for everyone's future" (Work plan for the second half of 2026) [in Korean]. https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=294&boardSeq=106858&lev=0
 OECD. (2019). OECD future of education and skills 2030: OECD learning compass 2030: A series of concept notes. OECD. https://www.oecd.org/en/about/projects/future-of-education-and-skills-2030.html
 World Economic Forum. (2025). The future of jobs report 2025. https://www.weforum.org/publications/the-future-of-jobs-report-2025/""",
 )
