@@ -1,6 +1,6 @@
 <?php
+// 12-18 이후 소개글은 fix_1218.php·fix_1218b.php가 최신(이 파일 소개글은 옛 것)
 /* HNF 큐레이션 첫 5편 올리기 (2026-11-30). 서버에서: wp eval-file seed.php  (그림은 ~/hnf_setup/curation-0N.jpg)
-/* 12-18 이후 소개글은 fix_1218.php·fix_1218b.php가 최신(이 파일 소개글은 옛 것) */
    다시 돌려도 같은 호수 글은 고쳐 씀. */
 require_once ABSPATH . 'wp-admin/includes/file.php'; require_once ABSPATH . 'wp-admin/includes/media.php'; require_once ABSPATH . 'wp-admin/includes/image.php';
 $H = getenv('HOME') . '/hnf_setup/';
