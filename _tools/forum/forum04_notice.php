@@ -23,7 +23,7 @@ $f = [
 ## 진행 방식
 - 주최: 춘천교육대학교 초등교육연구원
 - 주관: 인류와미래연구소
-- 발제: 임수민 (인류와미래연구소 위원)
+- 발제: 임수민 (전남대학교 창의융합학부)
 - Zoom 화상회의로 진행하며, 발제 뒤 질의응답과 자유 토론이 이어집니다.
 
 관심 있는 분들의 많은 참여를 바랍니다.
@@ -48,7 +48,7 @@ if ($old) { $id = $old[0]->ID; $f0 = get_post_meta($id, 'hnf_f', true); $f['phot
 else { $arr['post_date'] = $now; $arr['post_date_gmt'] = get_gmt_from_date($now); $id = wp_insert_post(wp_slash($arr), true); if (is_wp_error($id)) { echo $id->get_error_message(); exit; } $files = []; }
 if (getenv('HNF_NEW_POSTER')) { foreach (array_merge($f['photos'] ?? [], $files) as $o) wp_update_post(['ID' => $o, 'post_parent' => 0]); $f['photos'] = []; $files = []; }   // 포스터를 새 파일로 바꿀 때(옛 첨부는 떼기만)
 if (empty($f['photos'])) {
-  foreach (['4th_Forum_Poster_v2.jpg', '4th_Forum_Poster_v2.pdf'] as $fn) {   // 12-19 발제자 바꿔 새 이름(같은 이름은 CDN이 옛 파일을 냄)
+  foreach (['4th_Forum_Poster_v3.jpg', '4th_Forum_Poster_v3.pdf'] as $fn) {   // 12-19 발제자 바꿔 새 이름(같은 이름은 CDN이 옛 파일을 냄)
     $t = $H . $fn . '.tmp'; copy($H . $fn, $t);
     $a = media_handle_sideload(['name' => $fn, 'tmp_name' => $t], $id);
     if (is_wp_error($a)) { echo $a->get_error_message(); exit; }
