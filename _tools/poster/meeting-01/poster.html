@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8">
-<!-- 제1차 학제 간 연구자 간담회 포스터(12-19). 포럼(어두운 그림 바탕)과 달리 밝은 크림 바탕 + 본질적 질문 12개 판.
+<!-- 제1차 학제 간 연구자 간담회 포스터(12-19). 포럼(어두운 그림 바탕)과 달리 상아색 종이 바탕(ChatGPT 그림) + 금색 테두리 + 본질적 질문 12개 판.
      1240×1754 화면으로 찍어 JPG, A4 PDF. 같은 폴더에 Pretendard-*.otf 필요(npm pretendard, 저장소에는 안 올림) -->
 <style>
 @font-face{font-family:P;src:url(Pretendard-Regular.otf);font-weight:400}
@@ -11,51 +11,49 @@
 *{margin:0;padding:0;box-sizing:border-box}
 html,body{width:1240px;height:1754px}
 body{font-family:P,sans-serif;-webkit-font-smoothing:antialiased;color:#0d1530}
-.poster{position:relative;width:1240px;height:1754px;overflow:hidden;background:#f7f3ea}
+.poster{position:relative;width:1240px;height:1754px;overflow:hidden;background:#f3ead8 url(bg_gpt.jpg) center top/cover no-repeat}
+/* 배경 그림: ChatGPT로 그림(12-19), 상아색 종이 + 금빛 선 별자리 */
+.frame{position:absolute;inset:34px;border:1.5px solid rgba(154,116,32,.55);pointer-events:none}
+.frame::after{content:"";position:absolute;inset:7px;border:.8px solid rgba(154,116,32,.35)}
 /* 오른쪽 위 큰 원 무늬(엷게) */
-.arc{position:absolute;right:-260px;top:-260px;width:760px;height:760px;border-radius:50%;border:1.5px solid rgba(12,46,134,.10)}
-.arc::before,.arc::after{content:"";position:absolute;border-radius:50%;border:1.5px solid rgba(178,136,41,.18)}
-.arc::before{inset:90px}.arc::after{inset:190px;border-color:rgba(12,46,134,.08)}
 .pad{position:absolute;left:96px;right:96px}
 .top{top:72px;display:flex;justify-content:space-between;align-items:center}
-.top .no{font-size:15px;font-weight:600;letter-spacing:4px;color:#5a6278}
+.top .no{font-size:15px;font-weight:600;letter-spacing:5px;color:#6b6250}
 .top .no b{color:#b28829;font-weight:800}
 .head{top:168px}
-.kicker{display:inline-block;font-size:28px;font-weight:700;color:#fff;background:#0c2e86;padding:10px 22px 11px;border-radius:3px;letter-spacing:.5px}
+.kicker{display:flex;align-items:center;gap:18px;font-size:29px;font-weight:700;color:#0c2e86;letter-spacing:.5px}
+.kicker::before{content:"";width:56px;height:1.5px;background:#a07a22}
 h1{margin-top:34px;font-size:92px;line-height:1.18;font-weight:800;letter-spacing:-3.5px;color:#0c2e86}
-h1 em{font-style:normal;color:#9a7420}
-.en{margin-top:22px;font-size:17px;font-weight:600;letter-spacing:2.4px;color:#7a8093}
+h1 em{font-style:normal;background:linear-gradient(100deg,#8a6518 0%,#c9a24a 45%,#8a6518 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.en{margin-top:24px;font-size:16px;font-weight:600;letter-spacing:3px;color:#7d7461}
 /* 본질적 질문 12개 판 */
-.board{top:575px;padding:32px 36px 34px;background:#fff;border:1px solid #e4dccb;border-radius:8px}
+.board{top:575px;padding:30px 36px 32px;background:rgba(255,253,247,.72);border:1px solid rgba(160,122,34,.45);box-shadow:0 18px 40px -28px rgba(80,60,20,.45)}
 .board .cap{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:20px}
 .board .cap b{font-size:22px;font-weight:800;color:#0c2e86;letter-spacing:-.3px}
-.board .cap span{font-size:17px;font-weight:600;color:#9a7420;letter-spacing:.5px}
+.board .cap span{font-size:17px;font-weight:600;color:#8a6a24;letter-spacing:.5px}
 .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-.col h3{font-size:18px;font-weight:700;letter-spacing:1px;padding-bottom:10px;margin-bottom:12px;border-bottom:2px solid currentColor}
+.col h3{font-size:18px;font-weight:700;letter-spacing:2px;color:#0c2e86;padding-bottom:10px;margin-bottom:14px;border-bottom:1px solid rgba(160,122,34,.6)}
 .col .q{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-.col .q i{font-style:normal;display:flex;align-items:center;justify-content:center;height:62px;border-radius:5px;font-size:21px;font-weight:800;color:#fff;letter-spacing:.5px}
-.c1{color:#0c2e86}.c1 .q i{background:#0c2e86}
-.c2{color:#7a5a1d}.c2 .q i{background:#b28829}
-.c3{color:#1c6a5a}.c3 .q i{background:#1c7a6a}
+.col .q i{font-style:normal;display:flex;align-items:center;justify-content:center;width:62px;height:62px;margin:0 auto;border-radius:50%;border:1.5px solid #a98326;background:rgba(255,255,255,.6);font-size:19px;font-weight:700;color:#0c2e86;letter-spacing:.3px}
 .fields{margin-top:22px;padding-top:18px;border-top:1px dashed #d9cfb8;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .fields em{font-style:normal;font-size:17px;font-weight:700;color:#5a6278;margin-right:6px}
 .fields span{font-size:19px;font-weight:700;color:#0c2e86;background:#eef1f8;border:1px solid #d5dcee;border-radius:30px;padding:6px 16px}
 .lead{top:835px;font-size:24px;line-height:1.72;font-weight:500;color:#2a3150;word-break:keep-all;letter-spacing:-.3px}
-.info{top:1010px;border-top:2px solid #0c2e86}
-.row{display:grid;grid-template-columns:150px 1fr;align-items:baseline;padding:16px 0;border-bottom:1px solid #ddd3bf}
-.row dt{font-size:20px;font-weight:700;color:#9a7420;letter-spacing:6px}
+.info{top:1010px;border-top:1.5px solid #0c2e86}
+.row{display:grid;grid-template-columns:150px 1fr;align-items:baseline;padding:16px 0;border-bottom:1px solid rgba(160,122,34,.35)}
+.row dt{font-size:20px;font-weight:700;color:#8a6a24;letter-spacing:6px}
 .row dd{font-size:33px;font-weight:700;letter-spacing:-1px;color:#0d1530}
 .row dd small{display:inline-block;margin-left:14px;font-size:21px;font-weight:500;letter-spacing:0;color:#5a6278}
 .row dd .t{font-weight:600;color:#0c2e86;margin-left:14px}
-.foot{bottom:170px;display:flex;gap:28px}
+.foot{bottom:188px;display:flex;gap:28px}
 .card{flex:1;display:flex;align-items:flex-start;gap:26px}
-.card .qr{width:160px;height:160px;flex:none;padding:12px;background:#fff;border:1px solid #e4dccb;border-radius:4px}
+.card .qr{width:160px;height:160px;flex:none;padding:12px;background:#fff;border:1px solid rgba(160,122,34,.5)}
 .card .qr img{width:100%;height:100%;display:block}
 .card b{display:block;margin-top:12px;font-size:28px;font-weight:800;letter-spacing:-.5px;color:#0c2e86}
 .card b i{font-style:normal;color:#b28829}
 .card p{margin-top:10px;font-size:18px;line-height:1.55;font-weight:500;color:#3a415c;word-break:keep-all}
 .card p span{display:block;color:#9a7420;font-weight:600}
-.host{position:absolute;left:96px;right:96px;bottom:40px;display:flex;align-items:center;justify-content:center;gap:56px;padding-top:30px;border-top:1px solid #ddd3bf}
+.host{position:absolute;left:96px;right:96px;bottom:58px;display:flex;align-items:center;justify-content:center;gap:56px;padding-top:28px;border-top:1px solid rgba(160,122,34,.35)}
 .host .g{display:flex;align-items:center;gap:16px}
 .host .lb{font-size:16px;font-weight:700;color:#9a7420;letter-spacing:4px;padding:5px 12px;border:1.5px solid rgba(178,136,41,.8);border-radius:3px}
 .host .cn{height:62px;width:243px}
@@ -65,7 +63,7 @@ h1 em{font-style:normal;color:#9a7420}
 .host .sep{width:1px;height:56px;background:#ddd3bf}
 </style></head>
 <body><div class="poster">
-  <div class="arc"></div>
+  <div class="frame"></div>
   <div class="pad top"><div class="no"><b>1st</b> ROUND TABLE</div></div>
   <div class="pad head">
     <div class="kicker">제1차 학제 간 연구자 간담회</div>
