@@ -342,7 +342,8 @@ PEOPLE = [
     ('Jiyeon Na', 'Research Fellow', 'Department of Science Education, Chuncheon National University of Education', '#5b4a9a', '#2e2470', '나지연'),
     ('Soomin Lim', 'Research Fellow', 'Faculty of Creative Convergence, Chonnam National University', '#1c7a6a', '#0d4a40', '임수민'),
     ('Sunhee Kim', 'Research Fellow', 'Department of Mathematics Education, Kangwon National University', '#a8452a', '#6a2410', '김선희'),
-    ('Yuni Bang', 'Research Fellow', 'Department of Nursing, Kyungbok University', '#7a6a1e', '#4a3e08', '방윤이'),
+    ('Yunyi Bang', 'Research Fellow', 'Department of Nursing, Kyungbok University', '#7a6a1e', '#4a3e08', '방윤이'),
+    ('Jeongseon Yoon', 'Research Fellow', "We'll garden (Culture and Arts)", '#8a3a6a', '#4a1a3a', '윤정선'),
 ]
 
 
