@@ -130,7 +130,7 @@
 
 ## 제1차 학제 간 연구자 간담회 (12-19 게시)
 - 2026. 12. 29.(화) 17:00~19:00, Zoom 863 7414 2817, 사회 김지영(미래혁신부장). HNF 연구보고서 [2026-1호] 본질적 질문 12개(초안)에 대한 분야별 연구자 의견 청취. 주최·주관은 포럼과 같음
-- 공지 글 509(학술 행사, 12-19 사용자 지시로 맨 위 고정 — 고정 글은 option sticky_posts 순서대로 보임(boards.php orderby post__in), 순서 468·509·328·141·140 — 4차 포럼 바로 아래), 스크립트 `_tools/meeting/meeting01_notice.php`. 참여 신청은 따로 페이지 `meeting-apply.html`(WP 페이지 slug meeting-apply), event 키 `meeting-01`. 간담회 페이지(event-meeting) 카드에 신청·안내 글 단추
+- 공지 글 509(학술 행사, 12-19 사용자 지시로 맨 위 고정 — 고정 글은 option sticky_posts 순서대로 보임(boards.php orderby post__in), 순서 468·509·328·141·140 — 4차 포럼 바로 아래. 일반 분류 고정 글은 금색 「상시」 표시, 학술 행사는 남색 「공지」), 스크립트 `_tools/meeting/meeting01_notice.php`. 참여 신청은 따로 페이지 `meeting-apply.html`(WP 페이지 slug meeting-apply), event 키 `meeting-01`. 간담회 페이지(event-meeting) 카드에 신청·안내 글 단추
 - 포스터 `_tools/poster/meeting-01/poster.html`: 포럼(어두운 그림)과 다른 상아색 종이 바탕(ChatGPT `bg_gpt.jpg`) + 금색 이중 테두리 + 큰 숫자 12 줄. 처음 만든 Q1~Q12 칸 도표는 촌스럽다고 해 뺌. 파일 `1st_Meeting_Poster_v3.*`(12-19 「함께 살펴보고자 합니다」는 괜찮다고 해 되살림)
 
 ## 제4차 포럼 (12-18 게시)

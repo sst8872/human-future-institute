@@ -206,7 +206,7 @@ function hnf_row($cfg, $p, $no) {
     echo '<tr' . ($no === null ? ' class="pin"' : '') . '>';
     foreach ($cfg['cols'] as $k => $c) {
         switch ($k) {
-            case 'no': echo '<td>' . ($no === null ? '<span class="badge navy">공지</span>' : $no) . '</td>'; break;
+            case 'no': echo '<td>' . ($no === null ? ($kid === '일반' ? '<span class="badge always">상시</span>' : '<span class="badge navy">공지</span>') : $no) . '</td>'; break;   // 12-19: 고정 글 중 일반(상시 안내)은 「상시」
             case 'cat': echo '<td>' . ($cfg['catbadge'] ? '<span class="badge">' . esc_html($kid) . '</span>' : esc_html($kid)) . '</td>'; break;
             case 'title':
                 if ($cfg['style'] === 'notice') {

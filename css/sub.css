@@ -84,6 +84,7 @@ body.sub .gnb>ul>li.on>a::after{transform:scaleX(1)}
 .badge.gray{background:#efefef;color:#888}
 .badge.red{background:#fdeaea;color:#c43c3c}
 .badge.navy{background:var(--primary);color:#fff}
+.badge.always{background:#b28829;color:#fff}   /* 공지 고정 글 중 상시 안내(12-19) */
 
 /* 표 */
 .tbl{width:100%;border-collapse:collapse;border-top:2px solid #222;font-size:14px;text-align:center}
