@@ -503,7 +503,7 @@ body.lock{overflow:hidden}
   .section_title h2{font-size:40px}
   .logo em{display:none}
   .col-hd h3,.nw-hd h3,.hl-title-box h3{font-size:22px;line-height:1.4}
-  .board .cat,.board .pin{display:none}
+  .board .cat,.board svg.pin{display:none}   /* 12-19: tr.pin(공지 고정 줄)까지 감추던 것을 고침 */
   .board a{font-size:15px}
   .ev-swiper .swiper-slide{flex-direction:column}
   .ev-banner{height:200px}
