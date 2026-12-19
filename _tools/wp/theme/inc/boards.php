@@ -116,7 +116,7 @@ function hnf_board_list($slug, $cfg) {
     if (!empty($cfg['pin']) && $top) {
         $sticky = get_option('sticky_posts') ?: [];
         if ($sticky) {
-            $pins = get_posts(['post__in' => $sticky, 'cat' => $top->term_id, 'posts_per_page' => -1, 'ignore_sticky_posts' => 1]);
+            $pins = get_posts(['post__in' => $sticky, 'cat' => $top->term_id, 'posts_per_page' => -1, 'ignore_sticky_posts' => 1, 'orderby' => 'post__in']);   // 12-19: 고정 글은 option sticky_posts에 적힌 순서대로
             if ($bc === '' && $q === '') $args['post__not_in'] = wp_list_pluck($pins, 'ID');
             else $pins = [];
             if ($pg > 1) $pins = [];
