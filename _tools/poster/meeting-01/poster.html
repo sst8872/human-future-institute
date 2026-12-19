@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<!-- 제1차 학제 간 연구자 간담회 포스터(12-19). 포럼(어두운 그림 바탕)과 달리 밝은 크림 바탕 + 본질적 질문 12개 판.
+     1240×1754 화면으로 찍어 JPG, A4 PDF. 같은 폴더에 Pretendard-*.otf 필요(npm pretendard, 저장소에는 안 올림) -->
+<style>
+@font-face{font-family:P;src:url(Pretendard-Regular.otf);font-weight:400}
+@font-face{font-family:P;src:url(Pretendard-Medium.otf);font-weight:500}
+@font-face{font-family:P;src:url(Pretendard-SemiBold.otf);font-weight:600}
+@font-face{font-family:P;src:url(Pretendard-Bold.otf);font-weight:700}
+@font-face{font-family:P;src:url(Pretendard-ExtraBold.otf);font-weight:800}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1240px;height:1754px}
+body{font-family:P,sans-serif;-webkit-font-smoothing:antialiased;color:#0d1530}
+.poster{position:relative;width:1240px;height:1754px;overflow:hidden;background:#f7f3ea}
+/* 오른쪽 위 큰 원 무늬(엷게) */
+.arc{position:absolute;right:-260px;top:-260px;width:760px;height:760px;border-radius:50%;border:1.5px solid rgba(12,46,134,.10)}
+.arc::before,.arc::after{content:"";position:absolute;border-radius:50%;border:1.5px solid rgba(178,136,41,.18)}
+.arc::before{inset:90px}.arc::after{inset:190px;border-color:rgba(12,46,134,.08)}
+.pad{position:absolute;left:96px;right:96px}
+.top{top:72px;display:flex;justify-content:space-between;align-items:center}
+.top .no{font-size:15px;font-weight:600;letter-spacing:4px;color:#5a6278}
+.top .no b{color:#b28829;font-weight:800}
+.head{top:168px}
+.kicker{display:inline-block;font-size:28px;font-weight:700;color:#fff;background:#0c2e86;padding:10px 22px 11px;border-radius:3px;letter-spacing:.5px}
+h1{margin-top:34px;font-size:92px;line-height:1.18;font-weight:800;letter-spacing:-3.5px;color:#0c2e86}
+h1 em{font-style:normal;color:#9a7420}
+.en{margin-top:22px;font-size:17px;font-weight:600;letter-spacing:2.4px;color:#7a8093}
+/* 본질적 질문 12개 판 */
+.board{top:575px;padding:32px 36px 34px;background:#fff;border:1px solid #e4dccb;border-radius:8px}
+.board .cap{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:20px}
+.board .cap b{font-size:22px;font-weight:800;color:#0c2e86;letter-spacing:-.3px}
+.board .cap span{font-size:17px;font-weight:600;color:#9a7420;letter-spacing:.5px}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.col h3{font-size:18px;font-weight:700;letter-spacing:1px;padding-bottom:10px;margin-bottom:12px;border-bottom:2px solid currentColor}
+.col .q{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.col .q i{font-style:normal;display:flex;align-items:center;justify-content:center;height:62px;border-radius:5px;font-size:21px;font-weight:800;color:#fff;letter-spacing:.5px}
+.c1{color:#0c2e86}.c1 .q i{background:#0c2e86}
+.c2{color:#7a5a1d}.c2 .q i{background:#b28829}
+.c3{color:#1c6a5a}.c3 .q i{background:#1c7a6a}
+.fields{margin-top:22px;padding-top:18px;border-top:1px dashed #d9cfb8;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.fields em{font-style:normal;font-size:17px;font-weight:700;color:#5a6278;margin-right:6px}
+.fields span{font-size:19px;font-weight:700;color:#0c2e86;background:#eef1f8;border:1px solid #d5dcee;border-radius:30px;padding:6px 16px}
+.lead{top:835px;font-size:24px;line-height:1.72;font-weight:500;color:#2a3150;word-break:keep-all;letter-spacing:-.3px}
+.info{top:1010px;border-top:2px solid #0c2e86}
+.row{display:grid;grid-template-columns:150px 1fr;align-items:baseline;padding:16px 0;border-bottom:1px solid #ddd3bf}
+.row dt{font-size:20px;font-weight:700;color:#9a7420;letter-spacing:6px}
+.row dd{font-size:33px;font-weight:700;letter-spacing:-1px;color:#0d1530}
+.row dd small{display:inline-block;margin-left:14px;font-size:21px;font-weight:500;letter-spacing:0;color:#5a6278}
+.row dd .t{font-weight:600;color:#0c2e86;margin-left:14px}
+.foot{bottom:170px;display:flex;gap:28px}
+.card{flex:1;display:flex;align-items:flex-start;gap:26px}
+.card .qr{width:160px;height:160px;flex:none;padding:12px;background:#fff;border:1px solid #e4dccb;border-radius:4px}
+.card .qr img{width:100%;height:100%;display:block}
+.card b{display:block;margin-top:12px;font-size:28px;font-weight:800;letter-spacing:-.5px;color:#0c2e86}
+.card b i{font-style:normal;color:#b28829}
+.card p{margin-top:10px;font-size:18px;line-height:1.55;font-weight:500;color:#3a415c;word-break:keep-all}
+.card p span{display:block;color:#9a7420;font-weight:600}
+.host{position:absolute;left:96px;right:96px;bottom:40px;display:flex;align-items:center;justify-content:center;gap:56px;padding-top:30px;border-top:1px solid #ddd3bf}
+.host .g{display:flex;align-items:center;gap:16px}
+.host .lb{font-size:16px;font-weight:700;color:#9a7420;letter-spacing:4px;padding:5px 12px;border:1.5px solid rgba(178,136,41,.8);border-radius:3px}
+.host .cn{height:62px;width:243px}
+.host .cn-bar{width:1.5px;height:34px;background:#b9b2a2;margin:0 2px}
+.host .cn-t{font-size:27px;font-weight:700;letter-spacing:-.5px;color:#0d1530}
+.host .hn{height:58px}
+.host .sep{width:1px;height:56px;background:#ddd3bf}
+</style></head>
+<body><div class="poster">
+  <div class="arc"></div>
+  <div class="pad top"><div class="no"><b>1st</b> ROUND TABLE</div></div>
+  <div class="pad head">
+    <div class="kicker">제1차 학제 간 연구자 간담회</div>
+    <h1>기술 변혁의 시대,<br><em>인간 개념의 재정의</em></h1>
+    <div class="en">REDEFINING THE HUMAN IN AN ERA OF TECHNOLOGICAL TRANSFORMATION</div>
+  </div>
+  <div class="pad board">
+    <div class="cap"><b>본질적 질문 12개 (초안)</b><span>HNF 연구보고서 [2026-1호]</span></div>
+    <div class="cols">
+      <div class="col c1"><h3>기술</h3><div class="q"><i>Q1</i><i>Q2</i><i>Q3</i><i>Q4</i></div></div>
+      <div class="col c2"><h3>인문과 사회</h3><div class="q"><i>Q5</i><i>Q6</i><i>Q7</i><i>Q8</i></div></div>
+      <div class="col c3"><h3>교육</h3><div class="q"><i>Q9</i><i>Q10</i><i>Q11</i><i>Q12</i></div></div>
+    </div>
+  </div>
+  <p class="pad lead">HNF 연구보고서 [2026-1호]는 기술, 인문과 사회, 교육의 세 관점에서 본질적 질문 12개를 초안으로 제시했습니다. 이번 간담회에서는 여러 분야의 연구자를 모시고 이 초안에 대한 의견을 듣습니다. 각 분야에서 보기에 더하거나 다듬어야 할 질문은 없는지 함께 살펴보고자&nbsp;합니다.</p>
+  <dl class="pad info">
+    <div class="row"><dt>일시</dt><dd>2026. 12. 29. (화)<span class="t">17:00 – 19:00</span></dd></div>
+    <div class="row"><dt>장소</dt><dd>온라인 (Zoom)</dd></div>
+    <div class="row"><dt>사회</dt><dd>김지영<small>인류와미래연구소 미래혁신부장</small></dd></div>
+    <div class="row"><dt>대상</dt><dd>분야별 연구자<small>과학교육 · 인문학 · 사회과학 · 교육학 · 과학기술</small></dd></div>
+  </dl>
+  <div class="pad foot">
+    <div class="card"><div class="qr"><img src="qr_apply.svg" alt=""></div><div><b><i>①</i> 참여 신청</b><p>사전 신청하신 분께<br>접속 안내를 보내 드립니다.<span>inshnf.com/meeting-apply</span></p></div></div>
+    <div class="card"><div class="qr"><img src="qr_zoom.svg" alt=""></div><div><b><i>②</i> Zoom 바로 접속</b><p>회의 ID 863 7414 2817<br>QR로 들어오면 암호 없이 바로 참여</p></div></div>
+  </div>
+  <div class="host">
+    <div class="g"><span class="lb">주최</span><img class="cn" src="cnue_signature.png" alt=""><i class="cn-bar"></i><span class="cn-t">초등교육연구원</span></div>
+    <i class="sep"></i>
+    <div class="g"><span class="lb">주관</span><img class="hn" src="logo_color.png" alt=""></div>
+  </div>
+</div></body></html>
