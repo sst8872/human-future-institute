@@ -136,7 +136,7 @@
 - 배포 스크립트(rsync -e ssh)가 랩탑의 새 안전장치에 막힘 → 사용자 승인 뒤 `CLAUDE_ALLOW_CODE=1 bash _tools/wp/deploy_wp.sh $HOME/k`(12-18 승인)
 
 ## HNF 인사이트 3호·격주 발행 (12-18)
-- 3호 「AI 시대, 스스로 생각하며 느리게 학습한다는 것」 필자 방담이(연구개발부장, 가톨릭대학교 학부대학 교수), 글 498, 그림 499(`_tools/insight/insight03-cover.png`, ChatGPT 인상주의 유화풍 겨울 도서관 — 화가 이름·명화 소재를 넣으면 ChatGPT가 거절하므로 「impressionist oil painting」 화풍만 적음, 꽃병은 사용자 지시로 뺌). 스크립트 `_tools/insight/insight03.php`(meta `hnf_ins_no`=3), 원고·문체 규칙 `_tools/insight/insight03_draft.md`
+- 3호 「스스로 생각하며 느리게 학습한다는 것」(12-19 「AI 시대,」 뺌 — 2호와 앞부분이 같아서, 영문도 「in the Age of AI」 뺌) 필자 방담이(연구개발부장, 가톨릭대학교 학부대학 교수), 글 498, 그림 499(`_tools/insight/insight03-cover.png`, ChatGPT 인상주의 유화풍 겨울 도서관 — 화가 이름·명화 소재를 넣으면 ChatGPT가 거절하므로 「impressionist oil painting」 화풍만 적음, 꽃병은 사용자 지시로 뺌). 스크립트 `_tools/insight/insight03.php`(meta `hnf_ins_no`=3), 원고·문체 규칙 `_tools/insight/insight03_draft.md`
 - **3호 날짜는 우선 2026-12-18 21:00, 사용자가 나중에 바꾸기로 함.** 2호(354) 날짜는 2026-12-14 09:00(수정 시각도)
 - 인사이트는 **격주 발행**(사용자 지시): pub-insight 머리 문구 「격주로 발행되며」, 첫 화면 영문 「HNF Biweekly Insight」, 예시 공지 「HNF 인사이트 필진 모집」
 - 3호 영문판(12-18): `_tools/insight/insight03_en.py`→`insight03_en.php`, 영문 표지 그림 500(`insight03-cover-en.png`, 「AI-generated image」). 참고 문헌 유길상은 DBpia·한국정보기술학회 기록대로 「Yoo, G.S.」, 김자미는 고려대 기록 「Kim, J.M.」

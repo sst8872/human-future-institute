@@ -2,7 +2,7 @@
 import json
 
 D = dict(
-title_en="Thinking for Ourselves and Learning Slowly in the Age of AI",
+title_en="Thinking for Ourselves and Learning Slowly",
 author_en="Dami Bang (Head, Research & Development Division, Institute for Humanity & Future; Professor, Catholic College, The Catholic University of Korea)",
 summary_en="Students’ reports today read smoothly, but it is hard to find the student’s own thinking in them. Even on assignments with no right answer, students check with AI first. It is time to slow down a little and let students think for themselves.",
 quote_en="Writing like that takes time. And I believe that time is where the learning happens.",
