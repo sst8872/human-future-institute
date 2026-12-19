@@ -12,7 +12,7 @@ $f = [
  'body' => '인류와미래연구소 제1차 학제 간 연구자 간담회를 엽니다. 이번 간담회에서는 HNF 연구보고서 [2026-1호]에 제시한 본질적 질문 12개의 초안을 두고 여러 분야 연구자의 의견을 듣고자 합니다.
 
 ## 간담회 취지
-연구소는 HNF 연구보고서 [2026-1호]에서 기술, 인문과 사회, 교육의 세 관점으로 본질적 질문 12개를 정리하여 초안으로 제시했습니다. 이번 간담회에서는 과학교육, 인문학, 사회과학, 교육학, 과학기술 분야의 연구자를 모시고 이 초안에 대한 의견을 듣습니다. 분야마다 빠진 질문이나 고쳐야 할 표현이 있는지 이야기를 나누고자 합니다.
+연구소는 HNF 연구보고서 [2026-1호]에서 기술, 인문과 사회, 교육의 세 관점으로 본질적 질문 12개를 정리하여 초안으로 제시했습니다. 이번 간담회에서는 과학교육, 인문학, 사회과학, 교육학, 과학기술 분야의 연구자를 모시고 이 초안에 대한 의견을 듣고자 합니다.
 
 ## 주요 내용
 - 본질적 질문 12개(초안) 소개
@@ -47,7 +47,7 @@ if ($old) { $id = $old[0]->ID; $f0 = get_post_meta($id, 'hnf_f', true); $f['phot
 else { $arr['post_date'] = $now; $arr['post_date_gmt'] = get_gmt_from_date($now); $id = wp_insert_post(wp_slash($arr), true); if (is_wp_error($id)) { echo $id->get_error_message(); exit; } $files = []; }
 if (getenv('HNF_NEW_POSTER')) { foreach (array_merge($f['photos'] ?? [], $files) as $o) wp_update_post(['ID' => $o, 'post_parent' => 0]); $f['photos'] = []; $files = []; }   // 포스터를 새 파일로 바꿀 때(옛 첨부는 떼기만)
 if (empty($f['photos'])) {
-  foreach (['1st_Meeting_Poster_v4.jpg', '1st_Meeting_Poster_v4.pdf'] as $fn) {   // 12-19 질문 판을 고쳐 새 이름
+  foreach (['1st_Meeting_Poster_v5.jpg', '1st_Meeting_Poster_v5.pdf'] as $fn) {   // 12-19 질문 판을 고쳐 새 이름
     $t = $H . $fn . '.tmp'; copy($H . $fn, $t);
     $a = media_handle_sideload(['name' => $fn, 'tmp_name' => $t], $id);
     if (is_wp_error($a)) { echo $a->get_error_message(); exit; }
