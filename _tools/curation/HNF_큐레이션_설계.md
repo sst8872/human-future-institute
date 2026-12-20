@@ -43,7 +43,13 @@
 - No.16 (12.22 예약) Regulation (EU) 2024/1689 … (Artificial Intelligence Act) — 2024. 6. 13., OJ L 2024/1689. 제1조 제1항(human-centric and trustworthy AI), 부속서 III 제3호(입학·학습 성과 평가 등 고위험), 제5조 제1항 (f)(교육기관 감정 추론 금지, 의료·안전 예외). 카드 제목은 개정 법령 목록만 뺌
 - No.17 (12.24 예약) Recommendation of the Council on Artificial Intelligence — OECD/LEGAL/0449, 2019. 5. 22. 채택, 2024. 5. 3. 개정, 「the first intergovernmental standard on AI」, 원칙 1.1~1.5와 권고 2.1~2.5
 - No.18 (12.26 예약) AI competency framework for students — Miao, Shiohira, Lao (2024, UNESDOC 기록), DOI 10.54675/JKJB9835. 4영역 12역량 3단계, 교사용과 「hand in hand」로 개발
-- 대표 그림(Unsplash, 사람 없음): 정의의 여신상, 자료 분석 화면, EU 깃발, 빈 회의실, 색연필. 처음 고른 손그림 그래프는 그림 속에 비속어가 있어 바꿈 → **그림 속 글자도 확인**
+- 대표 그림(Unsplash, 사람 없음): 만년필 펜촉, 입체 막대그래프, EU 깃발, 빈 회의실, 색연필. 12-20 처음 고른 No.14 정의의 여신상은 No.3과 **같은 그림**이었고, No.15 자료 분석 화면은 그림 속에 글과 관계없는 영어 글자가 읽혀 둘 다 바꿈
+
+## 대표 그림 규칙
+- Unsplash 무료(license=free), 사람이 나오면 가능하면 동양인, 아니면 사람 없는 그림(11-30)
+- **이전 큐레이션에서 쓴 그림은 절대 다시 쓰지 않는다**(12-20 사용자). 고른 뒤 `images/CREDITS.txt`의 photo 번호와 대조. 비슷한 소재(정의의 여신상, 빈 교실 등)도 되도록 피함
+- 그림 속에 읽히는 글자(영어 문구, 화면 수치, 상표)가 없게. 2:1(1600×800)로 받아 화면과 같은 크기로 보고 확인
+- 그림을 바꿀 때는 새 파일 이름(`curation-NNb.jpg`)으로(CDN 캐시)
 
 ## 소개글 쓰는 규칙 (11-30·12-18·12-20 사용자와 정함)
 - 첫머리: **「연도 + 기관이 발표한 ~로/으로,」**
