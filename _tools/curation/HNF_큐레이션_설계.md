@@ -39,10 +39,10 @@
 ### No.14~18 (12-18~12-26, 이틀 간격, 글 528·530·532·534·536, 12-20 작성)
 - 12-20 사용자와 정함: 학생용 역량 틀(No.9와 짝)은 맨 마지막. No.14·15는 바로 게시, No.16~18은 WordPress 예약 발행
 - No.14 (12.18) Council of Europe Framework Convention on Artificial Intelligence and Human Rights, Democracy and the Rule of Law — Council of Europe (2024), CETS No. 225, rm.coe.int/1680afae3c. 「인간의 존엄과 개인의 자율성」은 제3장 첫 원칙 제7조 제목
-- No.15 (12.20) The AI Index 2026 Annual Report — Sajadieh, Fattorini 등 (2026, 보고서 「How to Cite」), DOI 10.48550/arXiv.2606.15708, 바로가기 HAI 페이지. 교육 장(7장): 미국 고교·대학생 5명 중 4명 학업에 AI, 학교 정책은 못 따라감
+- No.15 (12.20) The AI Index 2026 Annual Report — Sajadieh, Fattorini 등 (2026, 보고서 「How to Cite」의 제목. 표지·arXiv 제목은 「Artificial Intelligence Index Report 2026」), 9개 장 확인(아홉 번째 판), DOI 10.48550/arXiv.2606.15708, 바로가기 HAI 페이지. 교육 장(7장): 미국 고교·대학생 5명 중 4명 학업에 AI, 학교 정책은 못 따라감
 - No.16 (12.22 예약) Regulation (EU) 2024/1689 … (Artificial Intelligence Act) — 2024. 6. 13., OJ L 2024/1689. 제1조 제1항(human-centric and trustworthy AI), 부속서 III 제3호(입학·학습 성과 평가 등 고위험), 제5조 제1항 (f)(교육기관 감정 추론 금지, 의료·안전 예외). 카드 제목은 개정 법령 목록만 뺌
 - No.17 (12.24 예약) Recommendation of the Council on Artificial Intelligence — OECD/LEGAL/0449, 2019. 5. 22. 채택, 2024. 5. 3. 개정, 「the first intergovernmental standard on AI」, 원칙 1.1~1.5와 권고 2.1~2.5
-- No.18 (12.26 예약) AI competency framework for students — Miao, Shiohira, Lao (2024, UNESDOC 기록), DOI 10.54675/JKJB9835. 4영역 12역량 3단계, 교사용과 「hand in hand」로 개발
+- No.18 (12.26 예약) AI competency framework for students — Miao, Shiohira, Lao (2024, UNESDOC 기록), DOI 10.54675/JKJB9835. 4영역 12역량 3단계(UNESCO 요약문 「12 competencies across four dimensions」「Understand, Apply, and Create」), 「responsible users and co-creators of AI」. 12-20 재점검: 처음 쓴 「교사용 프레임워크와 함께 개발되었다」는 원문에서 근거 문장을 찾지 못해 뺌
 - 대표 그림(Unsplash, 사람 없음): 만년필 펜촉, 입체 막대그래프, EU 깃발, 빈 회의실, 색연필. 12-20 처음 고른 No.14 정의의 여신상은 No.3과 **같은 그림**이었고, No.15 자료 분석 화면은 그림 속에 글과 관계없는 영어 글자가 읽혀 둘 다 바꿈
 
 ## 대표 그림 규칙
