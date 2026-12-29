@@ -24,11 +24,11 @@ def pp(i,al='JUSTIFY',pb=0,prev=0,nxt=0,ls=160,left=0,ind=0,kwn=0):
     '<hh:autoSpacing eAsianEng="0" eAsianNum="0"/><hh:margin><hc:intent value="%d" unit="HWPUNIT"/><hc:left value="%d" unit="HWPUNIT"/><hc:right value="0" unit="HWPUNIT"/><hc:prev value="%d" unit="HWPUNIT"/><hc:next value="%d" unit="HWPUNIT"/></hh:margin>'
     '<hh:lineSpacing type="PERCENT" value="%d" unit="HWPUNIT"/><hh:border borderFillIDRef="2" offsetLeft="0" offsetRight="0" offsetTop="0" offsetBottom="0" connect="0" ignoreMargin="0"/></hh:paraPr>')%(i,al,kwn,pb,ind,left,prev,nxt,ls)
 P=dict(chap=40,chq=41,qt=42,sn=43,sq=44,body=45,ref=46,refh=47,right=48,fld=49,item=50,rowd=51,rowt=52,mon=53,qt2=54)
-paras=[pp(40,'LEFT',1,16000,2600,150),pp(41,'LEFT',0,0,1000,150,left=3600,ind=-3600),pp(42,'LEFT',1,0,1100,145,left=4200,ind=-4200,kwn=1),
- pp(43,'LEFT',0,1300,450,160,kwn=1),pp(44,'LEFT',0,800,250,160,kwn=1),pp(45,'JUSTIFY',0,0,600,180),
+paras=[pp(40,'LEFT',1,16000,2600,150),pp(41,'LEFT',0,0,1000,150),pp(42,'LEFT',1,0,1400,145,kwn=1),
+ pp(43,'LEFT',0,2600,600,160,kwn=1),pp(44,'LEFT',0,1800,400,160,kwn=1),pp(45,'JUSTIFY',0,0,500,170),
  pp(46,'JUSTIFY',0,0,500,150,left=2400,ind=-2400),pp(47,'LEFT',1,0,1400,150),pp(48,'RIGHT',0,0,200,170),
  pp(49,'LEFT',0,150,0,150),pp(50,'JUSTIFY',0,0,300,170,left=1600,ind=-1600),pp(51,'LEFT',0,500,100,150,kwn=1),
- pp(52,'JUSTIFY',0,0,0,150,left=1400),pp(53,'LEFT',0,1400,300,150,kwn=1),pp(54,'LEFT',0,1800,1100,145,left=4200,ind=-4200,kwn=1)]
+ pp(52,'JUSTIFY',0,0,0,150,left=1400),pp(53,'LEFT',0,2600,500,150,kwn=1),pp(54,'LEFT',0,3000,1400,145,kwn=1)]
 h=re.sub(r'(<hh:charProperties itemCnt=")(\d+)',lambda m:m.group(1)+str(int(m.group(2))+len(chars)),h).replace('</hh:charProperties>',''.join(chars)+'</hh:charProperties>')
 h=re.sub(r'(<hh:paraProperties itemCnt=")(\d+)',lambda m:m.group(1)+str(int(m.group(2))+len(paras)),h).replace('</hh:paraProperties>',''.join(paras)+'</hh:paraProperties>')
 open(D+'header.xml','w',encoding='utf-8').write(h)
@@ -42,7 +42,7 @@ def Pp(para,rx): return '<hp:p id="%d" paraPrIDRef="%d" styleIDRef="0" pageBreak
 def tab(): return '<hp:run charPrIDRef="%d"><hp:t><hp:tab width="1000" leader="0" type="1"/></hp:t></hp:run>'
 out=[]
 def label_title(label,title,lc,tc,para):
-    return Pp(para,'<hp:run charPrIDRef="%d"><hp:t>%s<hp:tab width="1500" leader="0" type="1"/></hp:t></hp:run>'%(lc,esc(label))+runs(title,tc))
+    return Pp(para,'<hp:run charPrIDRef="%d"><hp:t>%s </hp:t></hp:run>'%(lc,esc(label))+runs(title,tc))
 for ch in re.split(r'\n(?=## )','\n'+md.strip()):
     ch=ch.strip()
     if not ch: continue
@@ -77,8 +77,8 @@ for ch in re.split(r'\n(?=## )','\n'+md.strip()):
             if len(f)>3: out.append(Pp(P['rowt'],runs(f[3],C['fld'])))
         else: out.append(Pp(P['body'],runs(l,C['body'])))
 s=open(D+'section1.xml',encoding='utf-8').read()
-s=s.replace('부록: 주간 포럼 주제 배치표','부록: 포럼 주제 배치표')
-pages=['4','5','6','6','7','8','9','10','11','12','13','14','15','16','17','18','19','20','21','22','23','26','29']
+s=s.replace('부록: 주간 포럼 주제 배치표','부록: 포럼 주제 배치표').replace('결론 및 제언','2027년 추진 계획')
+pages=['4','5','6','6','7','8','9','10','11','12','13','14','15','16','17','18','19','20','21','22','23','25','28']
 i=s.find('>목차<'); toc=s[i:]; parts=toc.split('<hp:t>00</hp:t>')
 assert len(parts)==len(pages)+1, len(parts)
 toc=''.join(p+('<hp:t>%s</hp:t>'%pages[k] if k<len(pages) else '') for k,p in enumerate(parts))
