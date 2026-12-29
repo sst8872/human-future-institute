@@ -49,7 +49,7 @@ if ($old) { $id = $old[0]->ID; $f0 = get_post_meta($id, 'hnf_f', true); $f['phot
 else { $id = wp_insert_post(wp_slash($arr), true); if (is_wp_error($id)) { echo $id->get_error_message(); exit; } $files = []; }
 if (getenv('HNF_NEW_POSTER')) { foreach (array_merge($f['photos'] ?? [], $files) as $o) wp_delete_attachment($o, true); $f['photos'] = []; $files = []; }   // 임시 글 때 올린 포스터를 새 파일로
 if (empty($f['photos'])) {
-  foreach (['5th_Forum_Poster_v2.jpg', '5th_Forum_Poster_v2.pdf']   // 12-29 제목 위 줄 「2027년 연차계획 1st Keyword」로 바꿔 새 이름(CDN) as $fn) {
+  foreach (['5th_Forum_Poster_v2.jpg', '5th_Forum_Poster_v2.pdf']   // 12-29 제목 위 줄 「2027 1st Keyword」로 바꿔 새 이름(CDN) as $fn) {
     $t = $H . $fn . '.tmp'; copy($H . $fn, $t);
     $a = media_handle_sideload(['name' => $fn, 'tmp_name' => $t], $id);
     if (is_wp_error($a)) { echo $a->get_error_message(); exit; }
