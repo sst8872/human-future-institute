@@ -51,7 +51,7 @@ function hnf_fields($slug) {
             ['tags_en', '영문 키워드', 'line', false, '예: #IntegrativeIntelligence #ScienceEducation'],
         ],
         'pub-reports' => [
-            ['rep_no', '보고서 번호', 'line', false, '예: HNF 연구보고서 [2026-1호]'],
+            ['rep_no', '보고서 번호', 'line', false, '예: HNF 보고서 [1호]'],
             ['lead', '연구책임자', 'line', false, ''],
             ['team', '참여 연구진', 'line', false, ''],
             ['summary', '요약', 'area', true, '보고서 내용을 3~5문장으로'],

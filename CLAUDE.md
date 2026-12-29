@@ -39,7 +39,7 @@
 - 커밋 메시지는 한국어로, 무엇을 고쳤는지
 - 비밀번호는 Claude가 읽거나 입력하지 않음
 - 소스 주석에 다른 기관 사이트 이름(벤치마킹 대상)을 쓰지 않음 — 공개 소스라 베꼈다는 오해를 살 수 있음(11-22 정리)
-- 용어: 학술 행사·인간 개념·미래 교육·관련 기관(띄어 씀). 규정 본문과 해시태그는 예외. 시리즈 이름 「HNF 연구보고서」「HNF 정책제언」은 고유명사라 붙여 씀
+- 용어: 학술 행사·인간 개념·미래 교육·관련 기관(띄어 씀). 규정 본문과 해시태그는 예외. 시리즈 이름 「HNF 보고서」(12-29 「HNF 연구보고서」에서 바꿈)「HNF 정책제언」은 고유명사
 
 ## 영문 소개 사이트 (11-22)
 - 주소 inshnf.com/en/ (WP 부모 페이지 `en` ID 338, 하위 greeting·vision·strategy·people·research·projects·contact = 339~345)
@@ -153,3 +153,8 @@
 - 3호 영문판(12-18): `_tools/insight/insight03_en.py`→`insight03_en.php`, 영문 표지 그림 500(`insight03-cover-en.png`, 「AI-generated image」). 참고 문헌 유길상은 DBpia·한국정보기술학회 기록대로 「Yoo, G.S.」, 김자미는 고려대 기록 「Kim, J.M.」
 - 영문 Insight 글(/en/insight/<번호>/) 링크 미리보기: `hnf_og()`가 title_en·summary_en·thumb_en 그림·en_US로(12-18). 1·2호 영문 번역 다듬기 `_tools/en/en_fix_1218.php`(DB 문장만 바꿈)
 - 원고는 사용자가 「AI가 쓴 글 같다」를 여러 번 짚어 고침 — 다음 호도 `insight03_draft.md` 끝의 문체 규칙을 따른다
+
+## 「HNF 연구보고서」 → 「HNF 보고서」 (12-29 사용자 지시)
+- 메뉴·경로 막대·페이지 제목은 `<span class="hnf-s">HNF</span>&nbsp;보고서`, `<title>`은 「HNF 보고서」. 1호 이름은 「[HNF 보고서 1호] 2027 연차계획서」(한글 파일 표지·쪽 머리글도 같음, 영문 표지 2027 Annual Plan)
+- 해시태그 #연구보고서, 지난 포스터 그림 속 글자는 그대로 둠
+- 1호 한글 파일: 질문 12개마다 한 쪽 해제(배경 및 필요성 / 개요 및 주요 쟁점 가·나 = 2027년 포럼 하위 질문 24개), 본문 11pt 줄 간격 190%, 참고문헌 APA. 만든 스크립트 `_tools/docs/report01_build.py`(원고 `_tools/docs/report01_qs.md`). 파일 이름은 뒤에 `_날짜_번호`(예: _1229_3)
