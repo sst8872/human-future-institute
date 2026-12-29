@@ -47,7 +47,7 @@ if (!$th || !get_post($th)) {
     $t = $H . $img . '.tmp'; copy($H . $img, $t);
     $th = media_handle_sideload(['name' => $img, 'tmp_name' => $t], $id);
     if (is_wp_error($th)) { echo $th->get_error_message(); exit; }
-    update_post_meta($th, '_wp_attachment_image_alt', '학술 행사장에서 발표를 듣는 연구자들');
+    update_post_meta($th, '_wp_attachment_image_alt', '의자가 둘러놓인 빈 회의실');
 }
 $f['thumb'] = $th;
 update_post_meta($id, 'hnf_f', $f);
