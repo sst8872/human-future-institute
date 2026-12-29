@@ -5,7 +5,7 @@ $H = getenv('HOME') . '/hnf_setup/';
 $title = '제5차 포럼 「AI 시대, 앎의 주체는 누구인가」 참여 안내';
 $old = get_posts(['title' => $title, 'post_type' => 'post', 'post_status' => 'any', 'posts_per_page' => 1]);
 $f = [
- 'ev_date' => '2027. 1. 12.(화) 17:30~18:30',
+ 'ev_date' => '2027. 1. 12.(화) 17:00~18:00',
  'ev_place' => '온라인(Zoom) · 접속 정보는 본문 아래 참고',
  'ev_target' => '대학 연구자, 교원, 예비교사 등 관심 있는 누구나',
  'ev_apply' => '홈페이지 참여 신청 (본문 「참여 신청」 참고)',
@@ -47,13 +47,14 @@ $arr = ['post_type' => 'post', 'post_status' => $pub, 'post_title' => $title, 'p
   'post_content' => '', 'comment_status' => 'closed', 'ping_status' => 'closed', 'post_date' => $now, 'post_date_gmt' => get_gmt_from_date($now)];
 if ($old) { $id = $old[0]->ID; $f0 = get_post_meta($id, 'hnf_f', true); $f['photos'] = $f0['photos'] ?? []; $files = get_post_meta($id, 'hnf_files', true) ?: []; $arr['ID'] = $id; }
 else { $id = wp_insert_post(wp_slash($arr), true); if (is_wp_error($id)) { echo $id->get_error_message(); exit; } $files = []; }
+if (getenv('HNF_NEW_POSTER')) { foreach (array_merge($f['photos'] ?? [], $files) as $o) wp_delete_attachment($o, true); $f['photos'] = []; $files = []; }   // 임시 글 때 올린 포스터를 새 파일로
 if (empty($f['photos'])) {
   foreach (['5th_Forum_Poster.jpg', '5th_Forum_Poster.pdf'] as $fn) {
     $t = $H . $fn . '.tmp'; copy($H . $fn, $t);
     $a = media_handle_sideload(['name' => $fn, 'tmp_name' => $t], $id);
     if (is_wp_error($a)) { echo $a->get_error_message(); exit; }
     wp_update_post(['ID' => $a, 'post_title' => '5th Forum Poster']);
-    if (substr($fn, -3) === 'jpg') { $f['photos'] = [$a]; update_post_meta($a, '_wp_attachment_image_alt', '제5차 포럼 포스터 — AI 시대, 앎의 주체는 누구인가, 2027. 1. 12.(화) 17:30, 온라인(Zoom)'); }
+    if (substr($fn, -3) === 'jpg') { $f['photos'] = [$a]; update_post_meta($a, '_wp_attachment_image_alt', '제5차 포럼 포스터 — AI 시대, 앎의 주체는 누구인가, 2027. 1. 12.(화) 17:00, 온라인(Zoom)'); }
     else $files = [$a];
   }
 }
