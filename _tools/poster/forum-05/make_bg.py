@@ -1,4 +1,4 @@
-# 제5차 포럼 배경: 빛나는 한 점으로 모여드는 지식의 연결망(코드로 그림, 짙은 청동빛)
+# (안 씀) 처음 시안 배경: 빛나는 한 점으로 모여드는 지식의 연결망. 최종은 ChatGPT 그림 bg_gpt.jpg
 import numpy as np, math, random
 from PIL import Image, ImageDraw, ImageFilter
 def render(W,H,fx,fy,seed=5):
