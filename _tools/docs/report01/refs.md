@@ -1,6 +1,10 @@
 ## 참고문헌
 
-Acemoglu, D., & Restrepo, P. (2019). Automation and new tasks: How technology displaces and reinstates labor. *Journal of Economic Perspectives*, *33*(2), 3–30. https://doi.org/10.1257/jep.33.2.3
+과학기술정보통신부. (2020). *사람이 중심이 되는 인공지능(AI) 윤리기준*. 과학기술정보통신부·정보통신정책연구원.
+
+교육부. (2022). *초·중등학교 교육과정 총론*(교육부 고시 제2022-33호). 교육부.
+
+Bandura, A. (2001). Social cognitive theory: An agentic perspective. *Annual Review of Psychology*, *52*, 1–26. https://doi.org/10.1146/annurev.psych.52.1.1
 
 Bastani, H., Bastani, O., Sungu, A., Ge, H., Kabakcı, Ö., & Mariman, R. (2025). Generative AI without guardrails can harm learning: Evidence from high school mathematics. *Proceedings of the National Academy of Sciences*, *122*(26), e2422633122. https://doi.org/10.1073/pnas.2422633122
 
@@ -8,11 +12,17 @@ Biesta, G. (2009). Good education in an age of measurement: On the need to recon
 
 Bjork, E. L., & Bjork, R. A. (2011). Making things hard on yourself, but in a good way: Creating desirable difficulties to enhance learning. In M. A. Gernsbacher, R. W. Pew, L. M. Hough, & J. R. Pomerantz (Eds.), *Psychology and the real world: Essays illustrating fundamental contributions to society* (pp. 56–64). Worth Publishers.
 
+Bostrom, N. (2014). *Superintelligence: Paths, dangers, strategies*. Oxford University Press.
+
+Braidotti, R. (2013). *The posthuman*. Polity Press.
+
 Brynjolfsson, E., Li, D., & Raymond, L. (2025). Generative AI at work. *The Quarterly Journal of Economics*, *140*(2), 889–942. https://doi.org/10.1093/qje/qjae044
 
 Chollet, F. (2019). *On the measure of intelligence* (arXiv:1911.01547). arXiv. https://doi.org/10.48550/arXiv.1911.01547
 
 Clark, A., & Chalmers, D. (1998). The extended mind. *Analysis*, *58*(1), 7–19. https://doi.org/10.1093/analys/58.1.7
+
+Delors, J. (1996). *Learning: The treasure within. Report to UNESCO of the International Commission on Education for the Twenty-first Century*. UNESCO.
 
 van Deursen, A. J. A. M., & van Dijk, J. A. G. M. (2014). The digital divide shifts to differences in usage. *New Media & Society*, *16*(3), 507–526. https://doi.org/10.1177/1461444813487959
 
@@ -20,15 +30,15 @@ Dietvorst, B. J., Simmons, J. P., & Massey, C. (2015). Algorithm aversion: Peopl
 
 Erduran, S., & Dagher, Z. R. (2014). *Reconceptualizing the nature of science for science education: Scientific knowledge, practices and other family categories*. Springer. https://doi.org/10.1007/978-94-017-9057-4
 
+Floridi, L., & Cowls, J. (2019). A unified framework of five principles for AI in society. *Harvard Data Science Review*, *1*(1). https://doi.org/10.1162/99608f92.8cd550d1
+
 Frey, C. B., & Osborne, M. A. (2017). The future of employment: How susceptible are jobs to computerisation? *Technological Forecasting and Social Change*, *114*, 254–280. https://doi.org/10.1016/j.techfore.2016.08.019
 
 Hargittai, E. (2002). Second-level digital divide: Differences in people’s online skills. *First Monday*, *7*(4). https://doi.org/10.5210/fm.v7i4.942
 
-Hodson, D. (2014). Learning science, learning about science, doing science: Different goals demand different learning methods. *International Journal of Science Education*, *36*(15), 2534–2553. https://doi.org/10.1080/09500693.2014.899722
-
 Humphreys, P. (2009). The philosophical novelty of computer simulation methods. *Synthese*, *169*(3), 615–626. https://doi.org/10.1007/s11229-008-9435-2
 
-Jahoda, M. (1982). *Employment and unemployment: A social-psychological analysis*. Cambridge University Press.
+Jobin, A., Ienca, M., & Vayena, E. (2019). The global landscape of AI ethics guidelines. *Nature Machine Intelligence*, *1*(9), 389–399. https://doi.org/10.1038/s42256-019-0088-2
 
 Jonas, H. (1984). *The imperative of responsibility: In search of an ethics for the technological age*. University of Chicago Press.
 
@@ -38,9 +48,9 @@ King, R. D., Rowland, J., Oliver, S. G., Young, M., Aubrey, W., Byrne, E., Liaka
 
 Kitchin, R. (2014). Big Data, new epistemologies and paradigm shifts. *Big Data & Society*, *1*(1), 1–12. https://doi.org/10.1177/2053951714528481
 
-Legg, S., & Hutter, M. (2007). Universal intelligence: A definition of machine intelligence. *Minds and Machines*, *17*(4), 391–444. https://doi.org/10.1007/s11023-007-9079-x
+Kleinberg, J., Mullainathan, S., & Raghavan, M. (2017). Inherent trade-offs in the fair determination of risk scores. In C. H. Papadimitriou (Ed.), *8th Innovations in Theoretical Computer Science Conference (ITCS 2017)* (pp. 43:1–43:23). Schloss Dagstuhl–Leibniz-Zentrum für Informatik. https://doi.org/10.4230/LIPIcs.ITCS.2017.43
 
-Leonelli, S. (2016). *Data-centric biology: A philosophical study*. University of Chicago Press. https://doi.org/10.7208/chicago/9780226416502.001.0001
+Legg, S., & Hutter, M. (2007). Universal intelligence: A definition of machine intelligence. *Minds and Machines*, *17*(4), 391–444. https://doi.org/10.1007/s11023-007-9079-x
 
 Logg, J. M., Minson, J. A., & Moore, D. A. (2019). Algorithm appreciation: People prefer algorithmic to human judgment. *Organizational Behavior and Human Decision Processes*, *151*, 90–103. https://doi.org/10.1016/j.obhdp.2018.12.005
 
@@ -52,17 +62,21 @@ Miao, F., & Cukurova, M. (2024). *AI competency framework for teachers*. UNESCO.
 
 Mishra, P., & Koehler, M. J. (2006). Technological pedagogical content knowledge: A framework for teacher knowledge. *Teachers College Record*, *108*(6), 1017–1054. https://doi.org/10.1111/j.1467-9620.2006.00684.x
 
-National Research Council. (2012). *A framework for K-12 science education: Practices, crosscutting concepts, and core ideas*. The National Academies Press. https://doi.org/10.17226/13165
-
 OECD. (2019). *OECD future of education and skills 2030: OECD learning compass 2030. A series of concept notes*. OECD.
 
-de Regt, H. W. (2017). *Understanding scientific understanding*. Oxford University Press.
+Priestley, M., Biesta, G., & Robinson, S. (2015). *Teacher agency: An ecological approach*. Bloomsbury Academic.
 
 Risko, E. F., & Gilbert, S. J. (2016). Cognitive offloading. *Trends in Cognitive Sciences*, *20*(9), 676–688. https://doi.org/10.1016/j.tics.2016.07.002
+
+Russell, S. (2019). *Human compatible: Artificial intelligence and the problem of control*. Viking.
 
 Searle, J. R. (1980). Minds, brains, and programs. *Behavioral and Brain Sciences*, *3*(3), 417–424. https://doi.org/10.1017/S0140525X00005756
 
 Selwyn, N. (2019). *Should robots replace teachers? AI and the future of education*. Polity Press.
+
+Shulman, L. S. (1987). Knowledge and teaching: Foundations of the new reform. *Harvard Educational Review*, *57*(1), 1–22. https://doi.org/10.17763/haer.57.1.j463w79r56455411
+
+Soderstrom, N. C., & Bjork, R. A. (2015). Learning versus performance: An integrative review. *Perspectives on Psychological Science*, *10*(2), 176–199. https://doi.org/10.1177/1745691615569000
 
 Sparrow, B., Liu, J., & Wegner, D. M. (2011). Google effects on memory: Cognitive consequences of having information at our fingertips. *Science*, *333*(6043), 776–778. https://doi.org/10.1126/science.1207745
 
