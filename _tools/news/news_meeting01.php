@@ -3,7 +3,7 @@
    서버에서: wp eval-file - < news_meeting01.php  (그림 ~/hnf_setup/news-meeting01.jpg). 다시 돌리면 같은 제목 글을 고쳐 씀 */
 require_once ABSPATH . 'wp-admin/includes/file.php'; require_once ABSPATH . 'wp-admin/includes/media.php'; require_once ABSPATH . 'wp-admin/includes/image.php';
 $H = getenv('HOME') . '/hnf_setup/';
-$img = 'news-meeting01.jpg';
+$img = 'news-meeting01-v2.jpg';
 $date = '2026-12-29 21:40:00';
 $title = '인류와미래연구소, 제1차 학제 간 연구자 간담회 개최';
 $sub = '본질적 질문을 키워드의 형태로 재구성, 2027년 한 해 동안 선정된 키워드 중심으로 포럼 기획 및 운영 예정';
